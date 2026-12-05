@@ -1,0 +1,8 @@
+{
+  "name": "Tatvium — Software Development & Digital Product Studio",
+  "description": "Tatvium (tatvium.com) builds bespoke software, mobile applications, custom UI/UX design, and ready-to-deploy business products including Restaurant Management, Custom E-Commerce, and Gym Management software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
