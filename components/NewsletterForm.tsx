@@ -85,14 +85,26 @@ export function NewsletterForm({ variant = 'dark' }: NewsletterFormProps) {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] ${
+          className={`group relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-lg px-6 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] ${
             isDark
               ? 'bg-[#C98A55] text-[#12100E] hover:bg-[#D89B67]'
               : 'bg-[#12100E] text-[#FAF3E6] hover:bg-[#29231D]'
           }`}
         >
-          <span>{status === 'submitting' ? 'Subscribing...' : 'Subscribe'}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
+          />
+          <span className="relative z-10">
+            {status === 'submitting' ? 'Subscribing...' : 'Subscribe'}
+          </span>
+          <span
+            aria-hidden="true"
+            className="relative z-10 inline-flex h-4 w-4 overflow-hidden items-center justify-center"
+          >
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-5" />
+            <ArrowRight className="absolute h-4 w-4 -translate-x-5 transition-transform duration-200 ease-out group-hover:translate-x-0" />
+          </span>
         </button>
       </form>
 

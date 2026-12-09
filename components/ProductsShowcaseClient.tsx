@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { PRODUCTS, type ProductCategory } from '@/lib/tatvium-data';
 import {
-  buildQuickSupportWhatsAppUrl,
+  buildQuickConnectWhatsAppUrl,
   filterProductsByCategory,
 } from '@/lib/tatvium-utils';
 import { MEDIA_ASSETS } from './MediaRegistry';
@@ -62,7 +62,7 @@ export function ProductsShowcaseClient() {
         {visibleProducts.map((product, idx) => {
           const isReversed = idx % 2 === 1;
           const productImage = MEDIA_ASSETS.products[product.imageKey];
-          const whatsappDemoUrl = buildQuickSupportWhatsAppUrl(product.whatsappInquiryLabel);
+          const whatsappConnectUrl = buildQuickConnectWhatsAppUrl(product.whatsappInquiryLabel);
 
           return (
             <article
@@ -76,7 +76,10 @@ export function ProductsShowcaseClient() {
                   isReversed ? 'lg:order-2' : 'lg:order-1'
                 }`}
               >
-                <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] w-full overflow-hidden rounded-xl bg-[#1A1714]">
+                <Link
+                  href={`/products/${product.slug}`}
+                  className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] w-full overflow-hidden rounded-xl bg-[#1A1714] block"
+                >
                   <Image
                     src={productImage}
                     alt={`${product.name} interface preview by Tatvium`}
@@ -85,7 +88,7 @@ export function ProductsShowcaseClient() {
                     referrerPolicy="no-referrer"
                     className="object-cover transition-transform duration-500 hover:scale-[1.03]"
                   />
-                </div>
+                </Link>
               </div>
 
               {/* Details Column */}
@@ -102,7 +105,12 @@ export function ProductsShowcaseClient() {
                   </div>
 
                   <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#171411] text-balance">
-                    {product.name}
+                    <Link
+                      href={`/products/${product.slug}`}
+                      className="transition-colors hover:text-[#A86A3A]"
+                    >
+                      {product.name}
+                    </Link>
                   </h2>
 
                   <p className="mt-2 text-base font-medium text-[#4A4137]">
@@ -149,23 +157,23 @@ export function ProductsShowcaseClient() {
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={whatsappDemoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href={`/products/${product.slug}`}
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#12100E] px-5 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-colors hover:bg-[#29231D]"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
-                      <span>Demo on WhatsApp</span>
-                    </a>
+                      <span>Explore Full Page</span>
+                      <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
+                    </Link>
 
-                    <Link
-                      href={`/contact?interest=${encodeURIComponent(product.whatsappInquiryLabel)}`}
+                    <a
+                      href={whatsappConnectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#D4C0A4] px-4 py-2.5 text-sm font-medium text-[#171411] whitespace-nowrap transition-colors hover:bg-[#F3E7D3]"
                     >
-                      <span>Request Quote</span>
-                      <ArrowRight className="h-4 w-4 text-[#A86A3A]" aria-hidden="true" />
-                    </Link>
+                      <MessageCircle className="h-4 w-4 text-[#A86A3A]" aria-hidden="true" />
+                      <span>Connect to Know More</span>
+                    </a>
                   </div>
                 </div>
               </div>

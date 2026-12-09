@@ -1,28 +1,59 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight,
   Code2,
-  Cog,
+  Compass,
+  Gauge,
   Globe,
   Layers,
-  Lightbulb,
   MessageCircle,
-  Rocket,
+  PenTool,
+  SearchCheck,
   Smartphone,
 } from 'lucide-react';
 import {
   COMPANY_METRICS,
-  PROCESS_STEPS,
+  HOME_FAQS,
   PRODUCTS,
   SERVICES,
+  WHY_TATVIUM_PILLARS,
 } from '@/lib/tatvium-data';
-import { buildQuickSupportWhatsAppUrl } from '@/lib/tatvium-utils';
+import { buildQuickConnectWhatsAppUrl } from '@/lib/tatvium-utils';
 import { MEDIA_ASSETS } from '@/components/MediaRegistry';
 import { MotionReveal } from '@/components/MotionReveal';
+import { HomeHeroShowcase } from '@/components/HomeHeroShowcase';
+import { HomeProcessInteractive } from '@/components/HomeProcessInteractive';
+import {
+  CountUpMetric,
+  MagneticCta,
+  ScrollProgressBeam,
+  SpotlightSurface,
+  TiltCard3D,
+} from '@/components/PremiumInteractions';
 import { TestimonialSlider } from '@/components/TestimonialSlider';
+import { GoogleReviewSection } from '@/components/GoogleReviewSection';
+import { InteractiveConcierge } from '@/components/InteractiveConcierge';
+import { PageFaqSection } from '@/components/PageFaqSection';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { ClosingCtaBanner } from '@/components/ClosingCtaBanner';
+
+export const metadata: Metadata = {
+  title: 'Tatvium — Software Development, Mobile Apps & Business Products',
+  description:
+    'Tatvium (tatvium.com) builds fast, SEO-first custom software, mobile apps, UI/UX design, and ready-to-launch Restaurant, Custom E-Commerce, and Gym Management systems.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'Tatvium — Software Development, Mobile Apps & Business Products',
+    description:
+      'Technology built around the core of your vision. Explore bespoke engineering services and turnkey business software from tatvium.com.',
+    type: 'website',
+    url: '/',
+  },
+};
 
 const SERVICE_ICONS = {
   code: Code2,
@@ -31,88 +62,74 @@ const SERVICE_ICONS = {
   globe: Globe,
 } as const;
 
-const PROCESS_ICONS = {
-  lightbulb: Lightbulb,
-  code: Code2,
-  cog: Cog,
-  rocket: Rocket,
-} as const;
+const PILLAR_ICONS = [Gauge, SearchCheck, PenTool, Compass] as const;
+
+const SERVICE_BENTO_SPANS = [
+  'lg:col-span-7',
+  'lg:col-span-5',
+  'lg:col-span-5',
+  'lg:col-span-7',
+] as const;
 
 export default function HomePage() {
   return (
     <>
-      {/* 1. HERO SECTION — Warm Ivory Editorial Split */}
-      <section className="relative overflow-hidden bg-[#FAF3E6] pt-10 pb-16 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
-        {/* Subtle warm architectural arc behind right visual */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[14%] top-4 hidden lg:block h-[360px] w-[360px] rounded-full bg-[#EDE0C9]/80"
-        />
+      <ScrollProgressBeam />
 
-        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            {/* Hero Copy */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="flex items-center gap-3">
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
-                  The Core Element of Future Tech
-                </p>
-                <span aria-hidden="true" className="h-px w-12 bg-[#D6BC9C]" />
-              </div>
+      {/* 1. HERO SECTION — Supahero Typography + Interactive 3D Spatial Showcase */}
+      <HomeHeroShowcase />
 
-              <h1 className="mt-5 font-serif text-[clamp(2.5rem,4.8vw,4.25rem)] font-semibold leading-[1.06] tracking-[-0.015em] text-[#15120F] text-balance">
-                Technology built around the core of your{' '}
-                <span className="text-[#A86A3A]">vision.</span>
-              </h1>
+      {/* 2. TRUST & TECHNOLOGY AUTHORITY STRIP — Instant B2B Credibility */}
+      <section
+        aria-label="Industries and engineering standards"
+        className="bg-[#F4E9D6] border-b border-[#E3D3BA] py-5"
+      >
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 text-xs sm:text-[13px]">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[#52483E]">
+            <span className="font-semibold text-[#A86A3A] tracking-[0.06em]">
+              Industries Powered
+            </span>
+            <span aria-hidden="true" className="text-[#C8B294]">
+              —
+            </span>
+            <span>Hospitality &amp; Fine Dining</span>
+            <span aria-hidden="true" className="text-[#C8B294]">
+              ·
+            </span>
+            <span>D2C E-Commerce</span>
+            <span aria-hidden="true" className="text-[#C8B294]">
+              ·
+            </span>
+            <span>Fitness &amp; Wellness</span>
+            <span aria-hidden="true" className="text-[#C8B294]">
+              ·
+            </span>
+            <span>Enterprise SaaS</span>
+          </div>
 
-              <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#52483E]">
-                Bespoke software development, mobile apps, custom UI/UX design, and turnkey
-                business products crafted to streamline operations and accelerate lasting
-                growth.
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
-                <Link
-                  href="/products"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-lg bg-[#12100E] px-6 py-3 text-sm font-medium text-[#FAF3E6] whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-[#2A241E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF3E6]"
-                >
-                  <span>Explore Our Products</span>
-                  <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
-                </Link>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-[#B98659] bg-transparent px-6 py-3 text-sm font-medium text-[#171411] whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-[#F2E6D0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A]"
-                >
-                  <span>Get in Touch</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Hero Architectural Visual */}
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/11] lg:aspect-auto lg:h-full min-h-[300px] sm:min-h-[380px] w-full overflow-hidden rounded-2xl border border-[#E4D5BE] bg-[#EFE3CF] shadow-[0_24px_60px_-30px_rgba(22,19,16,0.28)]">
-                <Image
-                  src={MEDIA_ASSETS.heroArchitecture}
-                  alt="Modern architectural concrete and bronze glass headquarters representing Tatvium engineering"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[#61564A]">
+            <span className="font-semibold text-[#171411]">Core Stack</span>
+            <span aria-hidden="true" className="text-[#C8B294]">
+              —
+            </span>
+            <span>Next.js &amp; React</span>
+            <span aria-hidden="true" className="text-[#C8B294]">
+              ·
+            </span>
+            <span>iOS &amp; Android</span>
+            <span aria-hidden="true" className="text-[#C8B294]">
+              ·
+            </span>
+            <span>Cloud &amp; WhatsApp APIs</span>
           </div>
         </div>
       </section>
 
-      {/* 2. OUR SERVICES — Deep Obsidian Band */}
-      <section className="bg-[#12100E] text-[#FAF3E6] py-16 sm:py-20 lg:py-24 border-y border-[#241E19]">
+      {/* 3. OUR SERVICES — Asymmetric Obsidian Spotlight Bento */}
+      <section className="relative bg-[#12100E] text-[#FAF3E6] py-16 sm:py-20 lg:py-24 border-b border-[#241E19]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-            {/* Left Heading Column */}
-            <MotionReveal className="lg:col-span-4 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+            <MotionReveal className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
               <div className="flex items-center gap-3">
                 <p className="text-xs font-semibold tracking-[0.14em] text-[#C98A55]">
                   Our Services
@@ -121,7 +138,8 @@ export default function HomePage() {
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#FAF3E6] text-balance">
-                Designed with purpose. Built with precision.
+                Designed with purpose. Built with{' '}
+                <span className="text-[#C98A55]">precision.</span>
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed text-[#B5A99A]">
@@ -132,49 +150,69 @@ export default function HomePage() {
               <div className="pt-2">
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#D89B67] whitespace-nowrap transition-colors hover:text-[#FAF3E6]"
+                  className="group inline-flex items-center gap-2 text-sm font-medium text-[#D89B67] whitespace-nowrap transition-colors hover:text-[#FAF3E6]"
                 >
                   <span>Discover All Services</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
               </div>
             </MotionReveal>
 
-            {/* Right 4 Service Cards */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 sm:gap-5">
               {SERVICES.map((service, idx) => {
                 const Icon = SERVICE_ICONS[service.iconKey];
+                const bentoSpan = SERVICE_BENTO_SPANS[idx] ?? 'lg:col-span-6';
                 return (
-                  <MotionReveal key={service.id} delay={idx * 0.06}>
-                    <Link
-                      href={`/services#${service.id}`}
-                      className="group flex h-full flex-col justify-between rounded-xl border border-[#2C241D] bg-[#181512] p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#C98A55]/60 hover:bg-[#1E1A16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55]"
+                  <MotionReveal
+                    key={service.slug}
+                    delay={idx * 0.06}
+                    className={bentoSpan}
+                  >
+                    <SpotlightSurface
+                      tone="dark"
+                      className="h-full rounded-xl border border-[#2C241D] bg-[#181512] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C98A55]/65"
                     >
-                      <div>
-                        <Icon
-                          className="h-6 w-6 text-[#C98A55] transition-transform duration-200 group-hover:scale-105"
-                          strokeWidth={1.6}
-                          aria-hidden="true"
-                        />
-                        <p className="mt-5 font-serif text-xl font-medium text-[#C98A55] tabular-nums">
-                          {service.number}
-                        </p>
-                        <h3 className="mt-1.5 text-base font-semibold text-[#FAF3E6] leading-snug">
-                          {service.title}
-                        </h3>
-                        <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-[#A89C8E]">
-                          {service.shortDesc}
-                        </p>
-                      </div>
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="group flex h-full flex-col justify-between p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] rounded-xl"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-4">
+                            <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#342B22] bg-[#1F1B17] text-[#C98A55] transition-colors duration-200 group-hover:border-[#C98A55]/70 group-hover:text-[#E5B88B]">
+                              <Icon className="h-5 w-5" strokeWidth={1.65} aria-hidden="true" />
+                            </span>
+                            <span className="font-serif text-xl font-medium text-[#C98A55]/90 tabular-nums">
+                              {service.number}
+                            </span>
+                          </div>
 
-                      <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#C98A55] group-hover:text-[#F0C79E]">
-                        <span>Explore</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </Link>
+                          <h3 className="mt-5 font-serif text-2xl font-semibold text-[#FAF3E6] leading-snug transition-colors group-hover:text-[#F6DEC4]">
+                            {service.title}
+                          </h3>
+
+                          <p className="mt-2.5 text-sm leading-relaxed text-[#B3A798]">
+                            {service.shortDesc}
+                          </p>
+
+                          <p className="mt-4 text-xs text-[#8F8375]">
+                            {service.deliverables.slice(0, 2).join(' · ')}
+                          </p>
+                        </div>
+
+                        <div className="mt-6 pt-4 border-t border-[#26201A] flex items-center justify-between">
+                          <span className="text-xs font-medium text-[#C98A55] group-hover:text-[#F0C79E] transition-colors">
+                            Explore Service
+                          </span>
+                          <ArrowRight
+                            className="h-4 w-4 text-[#C98A55] transition-transform duration-200 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </div>
+                      </Link>
+                    </SpotlightSurface>
                   </MotionReveal>
                 );
               })}
@@ -183,26 +221,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. ABOUT TATVIUM — Timeless Wisdom & Key Metrics */}
+      {/* 4. ABOUT TATVIUM — Executive Authority, Metrics & Engineering Guarantees (Zero Fluff) */}
       <section className="bg-[#FAF3E6] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
-            {/* Sculptural Visual */}
-            <MotionReveal className="lg:col-span-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E5D7C1] bg-[#F4E9D6]">
-                <Image
-                  src={MEDIA_ASSETS.aboutSculpture}
-                  alt="Classical limestone sculpture symbolizing Tatvium's synthesis of timeless clarity and modern engineering"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover"
-                />
-              </div>
-            </MotionReveal>
-
-            {/* Philosophy Copy */}
-            <MotionReveal delay={0.08} className="lg:col-span-5 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            {/* Left 6 Cols: Executive Narrative & Direct Studio Credibility */}
+            <MotionReveal className="lg:col-span-6 space-y-5">
               <div className="flex items-center gap-3">
                 <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
                   About Tatvium
@@ -210,51 +234,84 @@ export default function HomePage() {
                 <span aria-hidden="true" className="h-px w-10 bg-[#D6BC9C]" />
               </div>
 
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#15120F] text-balance">
-                Rooted in timeless wisdom. Built for{' '}
-                <span className="text-[#A86A3A]">tomorrow.</span>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.1] text-[#15120F] text-balance">
+                Disciplined software engineering built for{' '}
+                <span className="text-[#A86A3A]">lasting business trust.</span>
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed text-[#52483E]">
-                Tatvium is a software engineering studio uniting disciplined architecture with
-                refined visual craft—delivering fast, SEO-ready, and dependable digital
-                systems built around your business realities.
+                Derived from &ldquo;Tattva&rdquo;—the essential core element—Tatvium
+                (tatvium.com) is an independent software solutions company focused on one
+                outcome: turning complex operations into fast, reliable digital systems your
+                customers and staff trust every single day.
               </p>
 
-              <div className="pt-1">
-                <Link
-                  href="/about"
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#12100E] px-6 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-colors hover:bg-[#29231D]"
-                >
-                  <span>Know More About Us</span>
-                  <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
-                </Link>
+              <p className="text-sm sm:text-base leading-relaxed text-[#52483E]">
+                No bloated agency layers, no recycled templates, and no hidden lock-ins. You
+                work directly with engineers who own architecture, performance, SEO, and
+                post-launch continuity.
+              </p>
+
+              <div className="pt-2">
+                <MagneticCta href="/about" variant="obsidian">
+                  Know More About Tatvium
+                </MagneticCta>
               </div>
             </MotionReveal>
 
-            {/* Vertical Hairline Metrics Column */}
-            <MotionReveal
-              delay={0.14}
-              className="lg:col-span-3 lg:border-l lg:border-[#DFCFB6] lg:pl-8"
-            >
-              <div className="grid grid-cols-3 lg:grid-cols-1 gap-6">
+            {/* Right 6 Cols: Authoritative Metrics + 3 Concrete Client Commitments */}
+            <MotionReveal delay={0.08} className="lg:col-span-6 space-y-8">
+              <div className="grid grid-cols-3 gap-5 pb-8 border-b border-[#DFCFB6]">
                 {COMPANY_METRICS.map((metric) => (
-                  <div key={metric.label}>
-                    <p className="font-serif text-3xl sm:text-4xl font-semibold text-[#171411] tabular-nums leading-none">
-                      {metric.value}
-                    </p>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#61564A]">
+                  <div key={metric.label} className="space-y-1.5">
+                    <CountUpMetric
+                      value={metric.value}
+                      className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold text-[#171411] leading-none"
+                    />
+                    <p className="text-xs sm:text-sm text-[#61564A] leading-snug">
                       {metric.label}
                     </p>
                   </div>
                 ))}
+              </div>
+
+              <div className="divide-y divide-[#E5D7C1]">
+                <div className="pb-5">
+                  <p className="text-sm sm:text-base font-semibold text-[#171411]">
+                    100% Source Code &amp; Brand Ownership
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#574D42]">
+                    Every custom platform, mobile app, and branded store ships under your
+                    domain with full ownership of your data and infrastructure.
+                  </p>
+                </div>
+
+                <div className="py-5">
+                  <p className="text-sm sm:text-base font-semibold text-[#171411]">
+                    Engineered for Speed &amp; Google SEO
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#574D42]">
+                    Clean semantic markup, structured Schema.org data, and Core Web Vitals
+                    discipline built into every release from line one.
+                  </p>
+                </div>
+
+                <div className="pt-5">
+                  <p className="text-sm sm:text-base font-semibold text-[#171411]">
+                    Direct Founder &amp; Engineering Accountability
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#574D42]">
+                    Clear milestone demos, predictable delivery timelines, and direct WhatsApp
+                    access whenever you need guidance or rapid updates.
+                  </p>
+                </div>
               </div>
             </MotionReveal>
           </div>
         </div>
       </section>
 
-      {/* 4. OUR FLAGSHIP PRODUCTS — Warm Sand Showcase */}
+      {/* 5. OUR FLAGSHIP PRODUCTS — 3D Tilt Cards with Specular Copper Sheen */}
       <section className="bg-[#F2E6D0] py-16 sm:py-20 lg:py-24 border-y border-[#E3D3BA]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
@@ -274,80 +331,88 @@ export default function HomePage() {
               </p>
             </MotionReveal>
 
-            <Link
-              href="/products"
-              className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-[#12100E] px-6 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap shrink-0 transition-colors hover:bg-[#29231D]"
-            >
-              <span>View All Products</span>
-              <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
-            </Link>
+            <MagneticCta href="/products" variant="obsidian" className="self-start md:self-auto">
+              View All Products
+            </MagneticCta>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7">
             {PRODUCTS.map((product, idx) => {
               const imageSrc = MEDIA_ASSETS.products[product.imageKey];
-              const whatsappUrl = buildQuickSupportWhatsAppUrl(product.whatsappInquiryLabel);
+              const whatsappUrl = buildQuickConnectWhatsAppUrl(product.whatsappInquiryLabel);
 
               return (
-                <MotionReveal key={product.id} delay={idx * 0.08}>
-                  <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] transition-all duration-200 hover:-translate-y-1 hover:border-[#C98A55] hover:shadow-[0_20px_44px_-28px_rgba(22,19,16,0.28)]">
-                    <Link
-                      href={`/products#${product.slug}`}
-                      className="relative aspect-[4/3] w-full overflow-hidden bg-[#1A1714] block"
-                    >
-                      <Image
-                        src={imageSrc}
-                        alt={`${product.name} — ${product.tagline}`}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        referrerPolicy="no-referrer"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    </Link>
+                <MotionReveal key={product.slug} delay={idx * 0.08} className="h-full">
+                  <TiltCard3D maxTilt={3.2} className="rounded-xl">
+                    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] transition-all duration-200 hover:border-[#C98A55] hover:shadow-[0_24px_52px_-28px_rgba(22,19,16,0.32)]">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="relative aspect-[4/3] w-full overflow-hidden bg-[#1A1714] block"
+                      >
+                        <Image
+                          src={imageSrc}
+                          alt={`${product.name} — ${product.tagline}`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                          referrerPolicy="no-referrer"
+                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.05]"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12100E]/35 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-20"
+                        />
+                      </Link>
 
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <div className="flex items-center gap-2 text-xs font-medium text-[#9A5E31]">
-                          <span>{product.categoryLabel}</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[#6B5F52]">{product.deploymentTime}</span>
+                      <div className="flex flex-1 flex-col justify-between p-6">
+                        <div>
+                          <div className="flex items-center gap-2 text-xs font-medium text-[#9A5E31]">
+                            <span>{product.categoryLabel}</span>
+                            <span aria-hidden="true">·</span>
+                            <span className="text-[#6B5F52]">{product.deploymentTime}</span>
+                          </div>
+
+                          <h3 className="mt-2 font-serif text-2xl font-semibold text-[#171411] leading-snug">
+                            <Link
+                              href={`/products/${product.slug}`}
+                              className="transition-colors hover:text-[#A86A3A]"
+                            >
+                              {product.name}
+                            </Link>
+                          </h3>
+
+                          <p className="mt-2.5 text-sm leading-relaxed text-[#574D42]">
+                            {product.summary}
+                          </p>
                         </div>
 
-                        <h3 className="mt-2 font-serif text-2xl font-semibold text-[#171411] leading-snug">
+                        <div className="mt-6 pt-4 border-t border-[#EFE3D0] flex items-center justify-between gap-3">
                           <Link
-                            href={`/products#${product.slug}`}
-                            className="transition-colors hover:text-[#A86A3A]"
+                            href={`/products/${product.slug}`}
+                            className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[#171411] whitespace-nowrap transition-colors hover:text-[#A86A3A]"
                           >
-                            {product.name}
+                            <span>Explore Product</span>
+                            <ArrowRight
+                              className="h-4 w-4 text-[#A86A3A] transition-transform duration-200 group-hover/link:translate-x-1"
+                              aria-hidden="true"
+                            />
                           </Link>
-                        </h3>
 
-                        <p className="mt-2.5 text-sm leading-relaxed text-[#574D42]">
-                          {product.summary}
-                        </p>
+                          <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B5F52] whitespace-nowrap transition-colors hover:text-[#171411]"
+                          >
+                            <MessageCircle
+                              className="h-3.5 w-3.5 text-[#A86A3A]"
+                              aria-hidden="true"
+                            />
+                            <span>Connect to Know More</span>
+                          </a>
+                        </div>
                       </div>
-
-                      <div className="mt-6 pt-4 border-t border-[#EFE3D0] flex items-center justify-between gap-3">
-                        <Link
-                          href={`/products#${product.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#171411] whitespace-nowrap transition-colors hover:text-[#A86A3A]"
-                        >
-                          <span>View Details</span>
-                          <ArrowRight className="h-4 w-4 text-[#A86A3A]" aria-hidden="true" />
-                        </Link>
-
-                        <a
-                          href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6B5F52] whitespace-nowrap transition-colors hover:text-[#171411]"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5 text-[#A86A3A]" aria-hidden="true" />
-                          <span>WhatsApp Demo</span>
-                        </a>
-                      </div>
-                    </div>
-                  </article>
+                    </article>
+                  </TiltCard3D>
                 </MotionReveal>
               );
             })}
@@ -355,11 +420,58 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. OUR PROCESS — Deep Obsidian Connected Timeline */}
+      {/* 6. WHY FOUNDERS CHOOSE TATVIUM — Light Spotlight Architectural Pillars */}
+      <section className="bg-[#FAF3E6] py-16 sm:py-20 border-b border-[#E5D7C1]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <MotionReveal className="max-w-2xl mb-12">
+            <div className="flex items-center gap-3">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
+                Why Tatvium
+              </p>
+              <span aria-hidden="true" className="h-px w-10 bg-[#D6BC9C]" />
+            </div>
+            <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#15120F] text-balance">
+              Built for discerning businesses that refuse generic{' '}
+              <span className="text-[#A86A3A]">templates.</span>
+            </h2>
+          </MotionReveal>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            {WHY_TATVIUM_PILLARS.map((pillar, idx) => {
+              const Icon = PILLAR_ICONS[idx] ?? Gauge;
+              return (
+                <MotionReveal key={pillar.number} delay={idx * 0.06} className="h-full">
+                  <SpotlightSurface
+                    tone="light"
+                    className="h-full rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C98A55]"
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#E8DAC5] bg-[#FAF3E6] text-[#A86A3A]">
+                        <Icon className="h-5 w-5" strokeWidth={1.65} aria-hidden="true" />
+                      </span>
+                      <p className="font-serif text-xl font-semibold text-[#A86A3A] tabular-nums">
+                        {pillar.number}
+                      </p>
+                    </div>
+                    <h3 className="mt-5 text-base font-semibold text-[#171411] leading-snug">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#574D42]">
+                      {pillar.description}
+                    </p>
+                  </SpotlightSurface>
+                </MotionReveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. OUR PROCESS — Deep Obsidian Interactive Connected Timeline (Proof Before Ask) */}
       <section className="bg-[#12100E] text-[#FAF3E6] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            <MotionReveal className="lg:col-span-4 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+            <MotionReveal className="max-w-2xl space-y-3">
               <div className="flex items-center gap-3">
                 <p className="text-xs font-semibold tracking-[0.14em] text-[#C98A55]">
                   Our Process
@@ -372,58 +484,29 @@ export default function HomePage() {
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed text-[#B5A99A]">
-                A transparent, milestone-driven engineering approach that turns ambitious
-                business briefs into dependable software.
+                Tap or hover any milestone to inspect how Tatvium turns ambitious business
+                briefs into fast, dependable production software.
               </p>
-
-              <div className="pt-2">
-                <Link
-                  href="/about#process"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[#C98A55]/50 px-5 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-colors hover:border-[#C98A55] hover:bg-[#1E1A16]"
-                >
-                  <span>Explore Our Process</span>
-                  <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
-                </Link>
-              </div>
             </MotionReveal>
 
-            <div className="lg:col-span-8 relative">
-              {/* Connecting hairline across desktop steps */}
-              <div
+            <Link
+              href="/about#process"
+              className="group inline-flex min-h-[44px] items-center gap-2 self-start lg:self-auto rounded-lg border border-[#C98A55]/50 px-5 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-colors hover:border-[#C98A55] hover:bg-[#1E1A16]"
+            >
+              <span>Explore Our Process</span>
+              <ArrowRight
+                className="h-4 w-4 text-[#C98A55] transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
-                className="hidden sm:block absolute left-10 right-10 top-7 h-px bg-gradient-to-r from-[#382D23] via-[#C98A55]/45 to-[#382D23]"
               />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-                {PROCESS_STEPS.map((step, idx) => {
-                  const Icon = PROCESS_ICONS[step.iconKey];
-                  return (
-                    <MotionReveal key={step.number} delay={idx * 0.07}>
-                      <div className="flex flex-col sm:items-center sm:text-center">
-                        <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#C98A55]/60 bg-[#171411] text-[#C98A55]">
-                          <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
-                        </div>
-                        <span className="mt-3 font-serif text-sm font-medium text-[#C98A55] tabular-nums">
-                          {step.number}
-                        </span>
-                        <h3 className="mt-1 text-base font-semibold text-[#FAF3E6]">
-                          {step.title}
-                        </h3>
-                        <p className="mt-2 text-xs leading-relaxed text-[#A89C8E]">
-                          {step.description}
-                        </p>
-                      </div>
-                    </MotionReveal>
-                  );
-                })}
-              </div>
-            </div>
+            </Link>
           </div>
+
+          <HomeProcessInteractive />
         </div>
       </section>
 
-      {/* 6. TESTIMONIALS — Warm Ivory Trust Section */}
-      <section className="bg-[#FAF3E6] py-16 sm:py-20 lg:py-24">
+      {/* 8. TESTIMONIALS — Warm Ivory Trust Section (Social Proof Before Ask) */}
+      <section className="bg-[#FAF3E6] py-16 sm:py-20 lg:py-24 border-b border-[#E5D7C1]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <MotionReveal className="lg:col-span-5 space-y-4">
@@ -445,13 +528,9 @@ export default function HomePage() {
               </p>
 
               <div className="pt-2">
-                <Link
-                  href="/contact"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#12100E] px-6 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-colors hover:bg-[#29231D]"
-                >
-                  <span>Discuss Your Project</span>
-                  <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
-                </Link>
+                <MagneticCta href="#solution-blueprint" variant="obsidian">
+                  Build Your Blueprint
+                </MagneticCta>
               </div>
             </MotionReveal>
 
@@ -462,30 +541,61 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. NEWSLETTER LEAD CAPTURE — Refined Sand Band */}
-      <section className="bg-[#F2E6D0] py-14 sm:py-16 border-t border-[#E3D3BA]">
+      {/* 9. INTERACTIVE SOLUTION BLUEPRINT EXPLORER — High-Intent Zero-Form Conversion */}
+      <section
+        id="solution-blueprint"
+        className="scroll-mt-24 bg-[#F2E6D0] py-16 sm:py-20 lg:py-24 border-b border-[#E3D3BA]"
+      >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-xl">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
-                Tatvium Dispatch
-              </p>
-              <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#15120F] text-balance">
-                Receive software insights &amp; product release notes.
-              </h2>
-              <p className="mt-2 text-sm text-[#574D42]">
-                Occasional updates on digital growth, performance engineering, and new
-                releases across our business software suite. No spam.
-              </p>
-            </div>
-
-            <NewsletterForm variant="light" />
-          </div>
+          <InteractiveConcierge />
         </div>
       </section>
 
-      {/* 8. CLOSING CTA BANNER */}
-      <ClosingCtaBanner />
+      {/* 9. PRE-BUILT GOOGLE REVIEW ASSISTANT — One-Click Copy & GMB Redirect */}
+      <GoogleReviewSection />
+
+      {/* 10. HOME FAQ — Page-Specific Answers + FAQPage Schema */}
+      <PageFaqSection
+        kicker="Tatvium FAQ"
+        heading="Questions clients often ask before we begin."
+        subcopy="Everything you need to know about working with Tatvium, launch speeds, and our ready-to-deploy software products."
+        faqs={HOME_FAQS}
+        variant="ivory"
+      />
+
+      {/* 11. NEWSLETTER LEAD CAPTURE — CTA Gallery Framed Obsidian Spotlight */}
+      <section className="bg-[#F2E6D0] py-14 sm:py-18 border-t border-[#E3D3BA]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <SpotlightSurface
+            tone="dark"
+            className="rounded-2xl border border-[#2C241D] bg-[#14110F] p-7 sm:p-10 shadow-[0_24px_60px_-34px_rgba(18,16,14,0.45)]"
+          >
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+              <div className="max-w-xl">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#C98A55]">
+                  Tatvium Dispatch
+                </p>
+                <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold text-[#FAF3E6] text-balance">
+                  Receive software insights &amp; product release notes.
+                </h2>
+                <p className="mt-2.5 text-sm text-[#B8AC9D] leading-relaxed">
+                  Occasional updates on digital growth, performance engineering, and new
+                  releases across our business software suite. No spam.
+                </p>
+              </div>
+
+              <NewsletterForm variant="dark" />
+            </div>
+          </SpotlightSurface>
+        </div>
+      </section>
+
+      {/* 12. CLOSING CTA BANNER */}
+      <ClosingCtaBanner
+        headline="Can we connect so you can know more?"
+        subcopy="Explore a personalized roadmap or talk directly with Tatvium about software crafted around your vision."
+        ctaLabel="Explore Your Blueprint"
+      />
     </>
   );
 }

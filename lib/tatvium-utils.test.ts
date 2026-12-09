@@ -2,10 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PRODUCTS } from './tatvium-data';
 import {
-  buildQuickSupportWhatsAppUrl,
+  buildConciergeBlueprint,
+  buildGoogleReviewUrl,
+  buildQuickConnectWhatsAppUrl,
   buildWhatsAppUrl,
+  computeTrishulaHorizonMetrics,
   filterProductsByCategory,
   formatWhatsAppInquiryMessage,
+  getProductBySlug,
+  getServiceBySlug,
   normalizeWhatsAppPhone,
   resolveSiteUrl,
   validateContactForm,
@@ -82,10 +87,50 @@ test('buildWhatsAppUrl encodes inquiry text cleanly against Tatvium number 93553
   assert.ok(decodeURIComponent(url).includes('Priya Nair'));
 });
 
-test('buildQuickSupportWhatsAppUrl builds topic-aware support deep link', () => {
-  const url = buildQuickSupportWhatsAppUrl('Custom E-Commerce Store');
+test('buildQuickConnectWhatsAppUrl uses conversational connect copy without support jargon', () => {
+  const url = buildQuickConnectWhatsAppUrl('Custom E-Commerce Store');
+  const decoded = decodeURIComponent(url);
   assert.ok(url.startsWith('https://wa.me/919355324174?text='));
-  assert.ok(decodeURIComponent(url).includes('Custom E-Commerce Store'));
+  assert.ok(decoded.includes('can we connect so I can know more'));
+  assert.ok(decoded.includes('Custom E-Commerce Store'));
+});
+
+test('buildConciergeBlueprint produces estimated launch window and structured WhatsApp deep link', () => {
+  const blueprint = buildConciergeBlueprint({
+    solutionTitle: 'Restaurant Management System',
+    solutionType: 'product',
+    selectedFeatures: ['Interactive Floor-Plan Table Booking', 'Live Kitchen Order Tracking (KOT)'],
+    businessScale: 'Multi-Outlet / Growing',
+    targetTimeline: 'Within 2–3 Weeks',
+    visitorName: 'Rohan',
+    brandName: 'Saffron House',
+  });
+
+  assert.equal(blueprint.estimatedLaunch, '10–18 Days');
+  assert.equal(blueprint.recommendedTier, 'Multi-Branch Growth Suite');
+  assert.ok(blueprint.whatsappUrl.startsWith('https://wa.me/919355324174?text='));
+  assert.ok(blueprint.whatsappMessage.includes('Rohan'));
+  assert.ok(blueprint.whatsappMessage.includes('Saffron House'));
+  assert.ok(blueprint.whatsappMessage.includes('Live Kitchen Order Tracking (KOT)'));
+});
+
+test('buildGoogleReviewUrl resolves Place ID, direct GMB URL, and fallback cleanly', () => {
+  assert.equal(
+    buildGoogleReviewUrl({ placeId: 'ChIJ_TEST_PLACE_ID' }),
+    'https://search.google.com/local/writereview?placeid=ChIJ_TEST_PLACE_ID',
+  );
+  assert.equal(
+    buildGoogleReviewUrl({ directUrl: 'https://g.page/r/tatvium/review' }),
+    'https://g.page/r/tatvium/review',
+  );
+  assert.ok(buildGoogleReviewUrl({}).startsWith('https://www.google.com/search?q='));
+});
+
+test('slug lookup helpers return matching services and products', () => {
+  assert.equal(getServiceBySlug('software-development')?.title, 'Software Development');
+  assert.equal(getServiceBySlug('unknown-service'), undefined);
+  assert.equal(getProductBySlug('gym-management-software')?.name, 'Gym Management Software');
+  assert.equal(getProductBySlug('unknown-product'), undefined);
 });
 
 test('filterProductsByCategory returns all or matching products', () => {
@@ -94,3 +139,20 @@ test('filterProductsByCategory returns all or matching products', () => {
   assert.equal(filterProductsByCategory(PRODUCTS, 'commerce')[0].id, 'custom-ecommerce');
   assert.equal(filterProductsByCategory(PRODUCTS, 'fitness')[0].id, 'gym-management');
 });
+
+test('computeTrishulaHorizonMetrics maps continuous scroll progress smoothly and clamps bounds', () => {
+  const start = computeTrishulaHorizonMetrics(0);
+  const mid = computeTrishulaHorizonMetrics(0.5);
+  const full = computeTrishulaHorizonMetrics(1);
+
+  assert.equal(start.emblemY, 64);
+  assert.equal(mid.emblemY, 32);
+  assert.equal(full.emblemY, 0);
+  assert.ok(start.glowOpacity < mid.glowOpacity && mid.glowOpacity < full.glowOpacity);
+  assert.ok(start.backWaveX < full.backWaveX);
+  assert.ok(start.midWaveX > full.midWaveX);
+
+  assert.deepEqual(computeTrishulaHorizonMetrics(-0.5), start);
+  assert.deepEqual(computeTrishulaHorizonMetrics(2.5), full);
+});
+

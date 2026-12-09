@@ -1,7 +1,6 @@
 import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { MEDIA_ASSETS } from './MediaRegistry';
+import { MagneticCta } from './PremiumInteractions';
 
 interface ClosingCtaBannerProps {
   headline?: string;
@@ -31,9 +30,13 @@ export function ClosingCtaBanner({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#12100E]/92 via-[#12100E]/75 to-[#12100E]/88"
         />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-b from-transparent to-[#12100E]"
+        />
       </div>
 
-      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 py-14 sm:py-16">
+      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 pt-14 pb-10 sm:pt-16 sm:pb-12">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="max-w-2xl">
             <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#FAF3E6] text-balance">
@@ -44,13 +47,9 @@ export function ClosingCtaBanner({
             </p>
           </div>
 
-          <Link
-            href={ctaHref}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-lg bg-[#C98A55] px-7 py-3 text-sm font-semibold text-[#12100E] whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-[#D89B67] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FAF3E6]"
-          >
-            <span>{ctaLabel}</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <MagneticCta href={ctaHref} variant="copper" className="w-full sm:w-auto px-7">
+            {ctaLabel}
+          </MagneticCta>
         </div>
       </div>
     </section>

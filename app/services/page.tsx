@@ -9,9 +9,10 @@ import {
   MessageCircle,
   Smartphone,
 } from 'lucide-react';
-import { SERVICES } from '@/lib/tatvium-data';
-import { buildQuickSupportWhatsAppUrl } from '@/lib/tatvium-utils';
+import { SERVICES, SERVICES_OVERVIEW_FAQS } from '@/lib/tatvium-data';
+import { buildQuickConnectWhatsAppUrl } from '@/lib/tatvium-utils';
 import { MotionReveal } from '@/components/MotionReveal';
+import { PageFaqSection } from '@/components/PageFaqSection';
 import { ClosingCtaBanner } from '@/components/ClosingCtaBanner';
 
 export const metadata: Metadata = {
@@ -56,15 +57,15 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Detailed Services Grid */}
+      {/* Detailed Services List linking to Dedicated Pages */}
       <section className="bg-[#FAF3E6] py-16 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 space-y-8">
           {SERVICES.map((service, idx) => {
             const Icon = SERVICE_ICONS[service.iconKey];
-            const whatsappUrl = buildQuickSupportWhatsAppUrl(service.title);
+            const whatsappUrl = buildQuickConnectWhatsAppUrl(service.title);
 
             return (
-              <MotionReveal key={service.id} delay={idx * 0.05}>
+              <MotionReveal key={service.slug} delay={idx * 0.05}>
                 <article
                   id={service.id}
                   className="scroll-mt-24 rounded-2xl border border-[#DFCEB5] bg-[#FFFDF8] p-7 sm:p-10 transition-colors hover:border-[#C98A55]/70"
@@ -81,7 +82,12 @@ export default function ServicesPage() {
                       </div>
 
                       <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#171411]">
-                        {service.title}
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="transition-colors hover:text-[#A86A3A]"
+                        >
+                          {service.title}
+                        </Link>
                       </h2>
 
                       <p className="text-sm sm:text-base leading-relaxed text-[#574D42]">
@@ -116,10 +122,10 @@ export default function ServicesPage() {
 
                       <div className="mt-8 pt-6 border-t border-[#EFE3D0] flex flex-wrap items-center gap-3">
                         <Link
-                          href={`/contact?interest=${encodeURIComponent(service.title)}`}
+                          href={`/services/${service.slug}`}
                           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#12100E] px-5 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-colors hover:bg-[#29231D]"
                         >
-                          <span>Start a Consultation</span>
+                          <span>Explore Dedicated Page</span>
                           <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
                         </Link>
 
@@ -130,7 +136,7 @@ export default function ServicesPage() {
                           className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#D4C0A4] px-5 py-2.5 text-sm font-medium text-[#171411] whitespace-nowrap transition-colors hover:bg-[#F3E7D3]"
                         >
                           <MessageCircle className="h-4 w-4 text-[#A86A3A]" aria-hidden="true" />
-                          <span>Chat on WhatsApp</span>
+                          <span>Can We Connect? Know More</span>
                         </a>
                       </div>
                     </div>
@@ -191,10 +197,19 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Services Page FAQ */}
+      <PageFaqSection
+        kicker="Services FAQ"
+        heading="Helpful answers on custom development & partnerships."
+        subcopy="Understand how Tatvium scopes milestones, unites design with engineering, and partners with growing businesses."
+        faqs={SERVICES_OVERVIEW_FAQS}
+        variant="ivory"
+      />
+
       <ClosingCtaBanner
-        headline="Need a custom software roadmap for your business?"
-        subcopy="Share your goals with Tatvium and receive a clear architecture plan and timeline."
-        ctaLabel="Request a Consultation"
+        headline="Can we connect to map out your software roadmap?"
+        subcopy="Use our interactive blueprint explorer and get a clear architecture plan and launch window."
+        ctaLabel="Build Your Blueprint"
       />
     </>
   );

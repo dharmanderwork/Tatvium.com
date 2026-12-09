@@ -3,9 +3,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Code2, Cog, Lightbulb, Rocket, ShieldCheck } from 'lucide-react';
 import tatviumStackedLogo from '@/public/assets/aistudio/1_20261205_003103_0000_d4f245ba.png';
-import { COMPANY_METRICS, PROCESS_STEPS } from '@/lib/tatvium-data';
-import { MEDIA_ASSETS } from '@/components/MediaRegistry';
+import { ABOUT_FAQS, COMPANY_METRICS, PROCESS_STEPS } from '@/lib/tatvium-data';
 import { MotionReveal } from '@/components/MotionReveal';
+import { PageFaqSection } from '@/components/PageFaqSection';
 import { ClosingCtaBanner } from '@/components/ClosingCtaBanner';
 
 export const metadata: Metadata = {
@@ -40,7 +40,7 @@ const PRINCIPLES = [
 export default function AboutPage() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero — Clean Executive Software Company Positioning (No Idol) */}
       <section className="bg-[#FAF3E6] pt-14 pb-16 sm:pt-20 sm:pb-20 border-b border-[#E5D7C1]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -53,8 +53,8 @@ export default function AboutPage() {
               </div>
 
               <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.4vw,3.75rem)] font-semibold leading-[1.08] text-[#15120F] text-balance">
-                Rooted in timeless wisdom. Built for{' '}
-                <span className="text-[#A86A3A]">tomorrow.</span>
+                Disciplined software engineering built for{' '}
+                <span className="text-[#A86A3A]">lasting business trust.</span>
               </h1>
 
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#52483E]">
@@ -76,70 +76,59 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#E4D5BE] bg-[#F4E9D6]">
-                <Image
-                  src={MEDIA_ASSETS.aboutSculpture}
-                  alt="Tatvium sculptural motif representing clarity and enduring craftsmanship"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  referrerPolicy="no-referrer"
-                  className="object-cover"
-                />
+              <div className="rounded-2xl border border-[#DFCEB5] bg-[#FCF7EE] p-8 sm:p-10 flex flex-col items-center justify-center text-center">
+                <div className="relative h-44 w-56">
+                  <Image
+                    src={tatviumStackedLogo}
+                    alt="Tatvium Official Brand Mark"
+                    fill
+                    priority
+                    sizes="224px"
+                    referrerPolicy="no-referrer"
+                    className="object-contain mix-blend-multiply brightness-[1.06] contrast-[1.12]"
+                  />
+                </div>
+                <p className="mt-5 text-xs font-medium tracking-[0.08em] text-[#A86A3A]">
+                  tatvium.com · The Core Element of Future Tech
+                </p>
+                <p className="mt-2 text-sm text-[#574D42] max-w-xs leading-relaxed">
+                  Independent software engineering studio serving hospitality, retail, fitness,
+                  and growth-stage businesses.
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Brand Identity & Principles */}
+      {/* Engineering Principles */}
       <section className="bg-[#FAF3E6] py-16 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <MotionReveal className="lg:col-span-4">
-              <div className="rounded-2xl border border-[#E2D2B9] bg-[#FCF7EE] p-8 flex flex-col items-center justify-center text-center">
-                <div className="relative h-44 w-56">
-                  <Image
-                    src={tatviumStackedLogo}
-                    alt="Tatvium Official Brand Mark"
-                    fill
-                    sizes="224px"
-                    referrerPolicy="no-referrer"
-                    className="object-contain mix-blend-multiply"
-                  />
-                </div>
-                <p className="mt-4 text-xs text-[#6B5F52]">
-                  tatvium.com · The Core Element of Future Tech
-                </p>
-              </div>
+          <div className="space-y-8">
+            <MotionReveal className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
+                How We Think
+              </p>
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#15120F]">
+                Three engineering principles behind every release.
+              </h2>
             </MotionReveal>
 
-            <div className="lg:col-span-8 space-y-6">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
-                  How We Think
-                </p>
-                <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#15120F]">
-                  Three engineering principles behind every release.
-                </h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                {PRINCIPLES.map((item) => (
-                  <div
-                    key={item.title}
-                    className="rounded-xl border border-[#E4D5BE] bg-[#FFFDF8] p-6"
-                  >
-                    <ShieldCheck
-                      className="h-5 w-5 text-[#A86A3A] mb-3"
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                    />
-                    <h3 className="text-base font-semibold text-[#171411]">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#574D42]">{item.body}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {PRINCIPLES.map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-xl border border-[#E4D5BE] bg-[#FFFDF8] p-6"
+                >
+                  <ShieldCheck
+                    className="h-5 w-5 text-[#A86A3A] mb-3"
+                    strokeWidth={1.6}
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-base font-semibold text-[#171411]">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#574D42]">{item.body}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -194,14 +183,27 @@ export default function AboutPage() {
               href="/contact"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-lg bg-[#C98A55] px-6 py-2.5 text-sm font-semibold text-[#12100E] whitespace-nowrap transition-colors hover:bg-[#D89B67]"
             >
-              <span>Start Your Discovery Call</span>
+              <span>Can We Connect? Know More</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      <ClosingCtaBanner />
+      {/* About Page FAQ */}
+      <PageFaqSection
+        kicker="About Tatvium FAQ"
+        heading="Questions about our studio, craft, and confidentiality."
+        subcopy="Learn how we safeguard your business vision and stay invested beyond launch day."
+        faqs={ABOUT_FAQS}
+        variant="ivory"
+      />
+
+      <ClosingCtaBanner
+        headline="Can we connect so you can know more about working together?"
+        subcopy="Explore your custom roadmap in seconds or message Tatvium directly on WhatsApp."
+        ctaLabel="Explore Your Blueprint"
+      />
     </>
   );
 }
