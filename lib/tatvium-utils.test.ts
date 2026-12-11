@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PRODUCTS } from './tatvium-data';
+import { CASE_STUDIES, HOME_FAQS, PRODUCTS, SERVICES } from './tatvium-data';
+import {
+  buildCaseStudyGraph,
+  buildFaqSchema,
+  buildHomePageGraph,
+  buildOrganizationGraph,
+  buildProductPageGraph,
+  buildServicePageGraph,
+} from './tatvium-schema';
 import {
   buildConciergeBlueprint,
   buildGoogleReviewUrl,
@@ -9,6 +17,7 @@ import {
   computeTrishulaHorizonMetrics,
   filterProductsByCategory,
   formatWhatsAppInquiryMessage,
+  getCaseStudyBySlug,
   getProductBySlug,
   getServiceBySlug,
   normalizeWhatsAppPhone,
@@ -155,4 +164,46 @@ test('computeTrishulaHorizonMetrics maps continuous scroll progress smoothly and
   assert.deepEqual(computeTrishulaHorizonMetrics(-0.5), start);
   assert.deepEqual(computeTrishulaHorizonMetrics(2.5), full);
 });
+
+test('Schema.org JSON-LD graphs emit valid Organization, LocalBusiness, FAQPage, Service, SoftwareApplication, and Article schemas', () => {
+  const orgGraph = buildOrganizationGraph('https://tatvium.com');
+  assert.equal(orgGraph['@context'], 'https://schema.org');
+  const types = orgGraph['@graph'].map((node) => node['@type']);
+  assert.ok(types.includes('Organization'));
+  assert.ok(types.includes('ProfessionalService'));
+  assert.ok(types.includes('WebSite'));
+  assert.ok(types.includes('ItemList'));
+
+  const localBusiness = orgGraph['@graph'].find((n) => n['@type'] === 'ProfessionalService') as {
+    address?: { addressLocality?: string; addressCountry?: string };
+  };
+  assert.equal(localBusiness?.address?.addressLocality, 'Noida');
+  assert.equal(localBusiness?.address?.addressCountry, 'IN');
+
+  const homeGraph = buildHomePageGraph('https://tatvium.com');
+  assert.equal(homeGraph['@graph'].length, 2);
+
+  const faqSchema = buildFaqSchema(HOME_FAQS);
+  assert.equal(faqSchema['@type'], 'FAQPage');
+  assert.equal(faqSchema.mainEntity.length, HOME_FAQS.length);
+  for (const item of faqSchema.mainEntity) {
+    assert.ok(item.acceptedAnswer.text.trim().length > 20);
+  }
+
+  const serviceGraph = buildServicePageGraph('https://tatvium.com', SERVICES[0]);
+  assert.ok(serviceGraph['@graph'].some((n) => n['@type'] === 'Service'));
+  assert.ok(serviceGraph['@graph'].some((n) => n['@type'] === 'BreadcrumbList'));
+
+  const productGraph = buildProductPageGraph('https://tatvium.com', PRODUCTS[0]);
+  assert.ok(productGraph['@graph'].some((n) => n['@type'] === 'SoftwareApplication'));
+  assert.ok(productGraph['@graph'].some((n) => n['@type'] === 'BreadcrumbList'));
+
+  const study = getCaseStudyBySlug('restaurant-management-software-india');
+  assert.ok(study);
+  assert.equal(CASE_STUDIES.length, 4);
+  const articleGraph = buildCaseStudyGraph('https://tatvium.com', study);
+  assert.ok(articleGraph['@graph'].some((n) => n['@type'] === 'Article'));
+  assert.ok(articleGraph['@graph'].some((n) => n['@type'] === 'BreadcrumbList'));
+});
+
 

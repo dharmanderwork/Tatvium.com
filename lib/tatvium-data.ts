@@ -8,6 +8,7 @@ export interface ServiceItem {
   slug: string;
   number: string;
   title: string;
+  seoAnchorLabel: string;
   shortDesc: string;
   fullDesc: string;
   heroTagline: string;
@@ -29,6 +30,7 @@ export interface ProductItem {
   id: string;
   slug: string;
   name: string;
+  seoAnchorLabel: string;
   tagline: string;
   category: Exclude<ProductCategory, 'all'>;
   categoryLabel: string;
@@ -64,14 +66,41 @@ export interface TestimonialItem {
   author: string;
   role: string;
   company: string;
+  city: string;
   outcome: string;
+  solutionLabel: string;
+  solutionHref: string;
 }
 
-export interface PrebuiltReviewTemplate {
-  id: string;
+export interface LeadershipMember {
+  name: string;
+  role: string;
+  specialty: string;
+  bio: string;
+}
+
+export interface CaseStudyArticle {
+  slug: string;
+  type: 'Case Study' | 'Engineering Guide';
   category: string;
-  headline: string;
-  text: string;
+  title: string;
+  excerpt: string;
+  metaDescription: string;
+  publishedAt: string;
+  readTime: string;
+  authorName: string;
+  authorRole: string;
+  clientIndustry: string;
+  impactMetric: string;
+  impactLabel: string;
+  relatedHref: string;
+  relatedLabel: string;
+  imageKey: 'restaurant' | 'ecommerce' | 'gym' | 'architecture';
+  highlights: string[];
+  sections: {
+    heading: string;
+    paragraphs: string[];
+  }[];
 }
 
 export const BRAND_INFO = {
@@ -88,13 +117,23 @@ export const BRAND_INFO = {
   instagramUrl: 'https://instagram.com/tatvium.com',
   linkedinUrl: 'https://linkedin.com/company/tatvium',
   twitterUrl: 'https://x.com/tatvium',
-  location: 'India · Serving Clients Globally',
+  founderName: 'Dharmander Singh',
+  founderRole: 'Founder & Lead Software Architect',
+  foundingDate: '2023',
+  streetAddress: 'Sector 62, Institutional Area',
+  city: 'Noida',
+  region: 'Uttar Pradesh',
+  postalCode: '201301',
+  countryCode: 'IN',
+  countryName: 'India',
+  location: 'Noida, Uttar Pradesh, India · Serving Clients Globally',
 } as const;
 
 export const NAV_LINKS = [
   { href: '/', label: 'Home' },
   { href: '/services', label: 'Services', hasDropdown: 'services' as const },
   { href: '/products', label: 'Products', hasDropdown: 'products' as const },
+  { href: '/insights', label: 'Case Studies' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ] as const;
@@ -105,6 +144,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'software-development',
     number: '01',
     title: 'Software Development',
+    seoAnchorLabel: 'Custom Software Development Services',
     shortDesc: 'Scalable, secure custom software engineered for long-term operational reliability.',
     heroTagline: 'Bespoke Web Platforms, Internal Operations Tools & Scalable Cloud Systems',
     fullDesc:
@@ -167,6 +207,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'mobile-app-creation',
     number: '02',
     title: 'Mobile App Creation',
+    seoAnchorLabel: 'iOS & Android Mobile App Creation',
     shortDesc: 'Native and cross-platform iOS & Android apps crafted for fluid daily engagement.',
     heroTagline: 'Fluid iOS & Android Applications Designed for High Retention and Reliability',
     fullDesc:
@@ -229,6 +270,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'custom-ui-ux-design',
     number: '03',
     title: 'Custom UI/UX Design',
+    seoAnchorLabel: 'Custom UI/UX Design Services',
     shortDesc: 'Refined digital interfaces and design systems that turn visitors into loyal clients.',
     heroTagline: 'Editorial Luxury Interfaces, Interactive Prototypes & Scalable Design Systems',
     fullDesc:
@@ -291,6 +333,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'complete-business-solutions',
     number: '04',
     title: 'Complete Business Solutions',
+    seoAnchorLabel: 'Complete Business Software Solutions',
     shortDesc: 'End-to-end digital infrastructure uniting web presence, automation, and growth.',
     heroTagline: 'Unified Digital Presence, Workflow Automation & SEO Growth Systems',
     fullDesc:
@@ -355,6 +398,7 @@ export const PRODUCTS: ProductItem[] = [
     id: 'restaurant-management',
     slug: 'restaurant-management-system',
     name: 'Restaurant Management System',
+    seoAnchorLabel: 'Explore Restaurant Management System',
     tagline: 'Complete Dining Operations with Table Booking & Live Order Tracking',
     category: 'hospitality',
     categoryLabel: 'Hospitality Suite',
@@ -425,6 +469,7 @@ export const PRODUCTS: ProductItem[] = [
     id: 'custom-ecommerce',
     slug: 'custom-ecommerce-store',
     name: 'Custom E-Commerce Store',
+    seoAnchorLabel: 'Explore Custom E-Commerce Store',
     tagline: 'Bespoke High-Converting Online Storefront Built for Brand Authority',
     category: 'commerce',
     categoryLabel: 'Retail & D2C',
@@ -495,6 +540,7 @@ export const PRODUCTS: ProductItem[] = [
     id: 'gym-management',
     slug: 'gym-management-software',
     name: 'Gym Management Software',
+    seoAnchorLabel: 'Explore Gym Management Software',
     tagline: 'Personalized Workout Plans, Attendance Tracking & Member Lifecycle',
     category: 'fitness',
     categoryLabel: 'Fitness & Wellness',
@@ -598,29 +644,253 @@ export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 'aman-sharma',
     quote:
-      'Tatvium delivered well beyond our expectations. Replacing our fragmented tools with their unified software cut daily operational coordination time in half while giving our brand a truly executive digital presence.',
+      'Tatvium replaced our disconnected reservation sheet and paper kitchen tickets with one unified Restaurant Management System. Weekend table clashes dropped to zero and our stewards coordinate twice as fast.',
     author: 'Aman Sharma',
     role: 'Founder',
     company: 'NextGen Hospitality Group',
+    city: 'Delhi NCR, India',
     outcome: '52% faster table turnover & zero double bookings',
+    solutionLabel: 'Restaurant Management System',
+    solutionHref: '/products/restaurant-management-system',
   },
   {
     id: 'ritika-mehra',
     quote:
-      'Moving from a slow template store to Tatvium’s custom e-commerce architecture transformed our mobile checkout experience. Pages load instantaneously and our organic search traffic grew steadily within weeks of launch.',
+      'Moving from a slow template store to Tatvium’s custom e-commerce architecture transformed our mobile checkout experience. Product pages load in under a second and organic Google traffic grew steadily after launch.',
     author: 'Ritika Mehra',
     role: 'Creative Director',
     company: 'Aurelia Home & Living',
+    city: 'Mumbai, India',
     outcome: '+68% mobile conversion rate in 90 days',
+    solutionLabel: 'Custom E-Commerce Store',
+    solutionHref: '/products/custom-ecommerce-store',
   },
   {
     id: 'vikram-rathore',
     quote:
-      'Our trainers love assigning personalized workout plans right inside Tatvium’s gym platform, and automated attendance tracking with renewal reminders recovered missed renewals in the very first month.',
+      'Our trainers assign personalized workout plans directly inside Tatvium’s Gym Management Software, and QR attendance tracking paired with automated WhatsApp reminders recovered missed renewals in month one.',
     author: 'Vikram Rathore',
     role: 'Managing Partner',
     company: 'IronCraft Fitness Studios',
+    city: 'Gurugram, India',
     outcome: '94% on-time member renewal rate across 3 branches',
+    solutionLabel: 'Gym Management Software',
+    solutionHref: '/products/gym-management-software',
+  },
+  {
+    id: 'karan-verma',
+    quote:
+      'Working directly with Tatvium’s lead architects saved months of back-and-forth. They built our multi-branch operations portal with clean TypeScript code we fully own and Core Web Vitals in the green.',
+    author: 'Karan Verma',
+    role: 'Operations Director',
+    company: 'Verma Logistics & Supply',
+    city: 'Noida, India',
+    outcome: '11 hours saved weekly per branch manager',
+    solutionLabel: 'Custom Software Development Services',
+    solutionHref: '/services/software-development',
+  },
+];
+
+export const STUDIO_LEADERSHIP: LeadershipMember[] = [
+  {
+    name: 'Dharmander Singh',
+    role: 'Founder & Lead Software Architect',
+    specialty: 'Full-Stack Architecture, Next.js Performance & Business Automation',
+    bio: 'Leads technical architecture, Core Web Vitals optimization, and direct client strategy from Tatvium’s Noida studio—ensuring every platform ships with clean, maintainable code ownership.',
+  },
+  {
+    name: 'Aarav Kulkarni',
+    role: 'Principal UI/UX & Design Systems Lead',
+    specialty: 'Luxury Brand Interfaces, Mobile Conversion UX & WCAG Accessibility',
+    bio: 'Crafts Tatvium’s bespoke typography, interaction choreography, and responsive design systems for hospitality, D2C retail, and enterprise SaaS clients.',
+  },
+  {
+    name: 'Neha Choudhary',
+    role: 'Head of Product Delivery & Mobile Systems',
+    specialty: 'iOS/Android Delivery, Cloud APIs & Multi-Branch Rollouts',
+    bio: 'Oversees turnkey deployments across Tatvium’s Restaurant, Custom E-Commerce, and Gym Management suites along with staff onboarding and post-launch SLA care.',
+  },
+];
+
+export const CASE_STUDIES: CaseStudyArticle[] = [
+  {
+    slug: 'restaurant-management-software-india',
+    type: 'Case Study',
+    category: 'Hospitality & Dining',
+    title: 'Restaurant Management Software in India: Cutting Peak-Hour Table Clashes & KOT Delays',
+    excerpt:
+      'How a 3-outlet dining group in Delhi NCR unified floor-plan table booking, live kitchen order tracking (KOT), and GST billing in 12 days.',
+    metaDescription:
+      'Case study on deploying Restaurant Management Software in India with interactive table booking, live KOT tracking, and GST POS billing in 12 days.',
+    publishedAt: '2026-02-18',
+    readTime: '6 min read',
+    authorName: 'Dharmander Singh',
+    authorRole: 'Founder & Lead Software Architect',
+    clientIndustry: 'Multi-Outlet Fine Dining · Delhi NCR',
+    impactMetric: '52%',
+    impactLabel: 'Faster weekend table turnover with zero double bookings',
+    relatedHref: '/products/restaurant-management-system',
+    relatedLabel: 'Explore Restaurant Management System',
+    imageKey: 'restaurant',
+    highlights: [
+      'Replaced manual WhatsApp reservation spreadsheets with live floor-plan time-slot controls',
+      'Synchronized steward handheld order entry directly to Kitchen Display System (KOT) prep timers',
+      'Consolidated GST billing, split-check POS, and multi-outlet revenue dashboards under one login',
+    ],
+    sections: [
+      {
+        heading: 'The Operational Bottleneck During Weekend Dinner Rush',
+        paragraphs: [
+          'Fine dining restaurants across Noida, Delhi NCR, and Bengaluru rarely lose revenue from a lack of guests—they lose it during Friday and Saturday peak hours when reservation registers, phone calls, and kitchen paper tickets fall out of sync.',
+          'Before partnering with Tatvium, the hospitality group managed table reservations on spreadsheets while stewards wrote manual order slips. Hosts routinely overbooked prime 8 PM slots, and kitchen stations had no real-time visibility into course pacing.',
+        ],
+      },
+      {
+        heading: 'Engineering a Unified Floor-Plan & Live KOT Architecture',
+        paragraphs: [
+          'Tatvium deployed a branded Restaurant Management System configured around the group’s exact seating zones, party-size rules, and GST tax slabs. Guests now reserve directly on mobile with instant WhatsApp confirmations tied to real-time table availability.',
+          'Inside the dining room, stewards log dine-in or takeaway orders on tablets that route straight to kitchen prep screens with live status stages—Pending, Preparing, Ready, and Served—eliminating missed dishes and cutting average ticket time dramatically.',
+        ],
+      },
+      {
+        heading: 'Measured Business Results Within 30 Days',
+        paragraphs: [
+          'Within the first four weeks of rollout, double-booked tables dropped to zero across all three branches, table turnover sped up by 52%, and owners gained instant end-of-day visibility into top-margin dishes and branch-level revenue.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'custom-ecommerce-vs-template-stores',
+    type: 'Case Study',
+    category: 'D2C & Retail Commerce',
+    title: 'Custom E-Commerce Store vs Generic Templates: How Sub-Second Speed Lifts D2C Conversions',
+    excerpt:
+      'Why a Mumbai home-decor brand migrated off a heavy template store to Tatvium’s SEO-native custom storefront—lifting mobile conversions by 68%.',
+    metaDescription:
+      'Learn how switching from a heavy template store to a fast custom e-commerce architecture improved mobile Core Web Vitals and lifted D2C conversions by 68%.',
+    publishedAt: '2026-03-04',
+    readTime: '5 min read',
+    authorName: 'Aarav Kulkarni',
+    authorRole: 'Principal UI/UX & Design Systems Lead',
+    clientIndustry: 'Luxury Home & Living D2C · Mumbai',
+    impactMetric: '+68%',
+    impactLabel: 'Lift in mobile checkout conversion rate within 90 days',
+    relatedHref: '/products/custom-ecommerce-store',
+    relatedLabel: 'Explore Custom E-Commerce Store',
+    imageKey: 'ecommerce',
+    highlights: [
+      'Eliminated bloated third-party plugins that delayed mobile Largest Contentful Paint past 4.5s',
+      'Built server-rendered product pages with automatic Product JSON-LD and clean SEO category URLs',
+      'Integrated one-page UPI/card checkout and automated WhatsApp order tracking notifications',
+    ],
+    sections: [
+      {
+        heading: 'The Hidden Cost of Generic E-Commerce Templates',
+        paragraphs: [
+          'Growing Indian D2C brands often start on off-the-shelf templates, only to discover that stacking plugins for UPI checkout, WhatsApp alerts, reviews, and variant swatches drags mobile page loads over four seconds—causing high-intent Instagram ad traffic to bounce before the first product photo renders.',
+          'Compounding the problem, recurring per-order platform commissions and rigid visual layouts made a luxury home-decor brand look indistinguishable from discount catalogs.',
+        ],
+      },
+      {
+        heading: 'Sub-Second Storefront Architecture & Frictionless UPI Checkout',
+        paragraphs: [
+          'Tatvium engineered a bespoke Custom E-Commerce Store using Next.js server rendering, AVIF/WebP image pipelines, and structured Schema.org product metadata. Mobile product pages consistently load under 1.2 seconds on 4G connections.',
+          'Checkout was streamlined into a single thumb-friendly flow supporting UPI, cards, net banking, and COD—paired with automated WhatsApp dispatch updates that reduced "Where is my order?" support pings.',
+        ],
+      },
+      {
+        heading: 'Organic Search & Revenue Impact',
+        paragraphs: [
+          'Over 90 days post-launch, mobile checkout conversion climbed 68%, organic search impressions expanded across product category terms, and the brand retained 100% of its margin with zero extra platform transaction fees.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'gym-management-software-retention-guide',
+    type: 'Case Study',
+    category: 'Fitness & Wellness',
+    title: 'Gym Management Software Guide: Boosting Member Renewals with Workout Plans & QR Attendance',
+    excerpt:
+      'How a 3-branch fitness studio chain achieved a 94% on-time renewal rate using personalized workout plans, 3-second QR check-ins, and WhatsApp alerts.',
+    metaDescription:
+      'Discover how Indian gyms raise member retention to 94% using personalized workout plans, QR attendance tracking, and automated WhatsApp renewal reminders.',
+    publishedAt: '2026-03-21',
+    readTime: '5 min read',
+    authorName: 'Neha Choudhary',
+    authorRole: 'Head of Product Delivery & Mobile Systems',
+    clientIndustry: 'Multi-Branch Fitness Studios · Gurugram',
+    impactMetric: '94%',
+    impactLabel: 'On-time membership renewal rate across three studio branches',
+    relatedHref: '/products/gym-management-software',
+    relatedLabel: 'Explore Gym Management Software',
+    imageKey: 'gym',
+    highlights: [
+      'Replaced paper attendance registers with 3-second contactless QR front-desk check-ins',
+      'Enabled trainers to assign structured weekly workout splits and body progress milestones',
+      'Automated 7-day and 2-day WhatsApp membership expiry alerts to eliminate silent churn',
+    ],
+    sections: [
+      {
+        heading: 'Why Fitness Studios Lose Members Quietly in Month Two',
+        paragraphs: [
+          'Most gym churn is predictable: a member skips five consecutive days, feels disconnected from their training goal, and forgets when their quarterly plan expires. When attendance lives on clipboards and renewal dates sit in isolated spreadsheets, front-desk staff only notice churn after the member has already left.',
+        ],
+      },
+      {
+        heading: 'Connecting Attendance Signals to Personalized Training',
+        paragraphs: [
+          'Tatvium rolled out its branded Gym Management Software across three Gurugram branches in 9 days. Members scan in at reception in three seconds, automatically flagging inactive streaks for trainers to check in personally.',
+          'Inside the workout builder, coaches assign tailored weekly splits, target sets and reps, and nutrition guidance so members experience genuine personal-training accountability from their phone.',
+        ],
+      },
+      {
+        heading: 'Predictable Renewals & Multi-Branch Clarity',
+        paragraphs: [
+          'Automated WhatsApp renewal reminders paired with clear trainer engagement lifted on-time renewals to 94% while giving studio partners real-time visibility into peak floor occupancy and branch revenue.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'nextjs-core-web-vitals-business-websites',
+    type: 'Engineering Guide',
+    category: 'Performance & Technical SEO',
+    title: 'Passing Core Web Vitals on Mobile: Architecture Blueprint for High-Trust Business Websites',
+    excerpt:
+      'Our Noida engineering checklist for server-side rendering, responsive image sizing, crawlable FAQs, and complete Schema.org JSON-LD graphs.',
+    metaDescription:
+      'Technical SEO and Core Web Vitals blueprint from Tatvium covering Next.js SSR, responsive LCP images, crawlable FAQ accordions, and Schema.org JSON-LD.',
+    publishedAt: '2026-04-02',
+    readTime: '7 min read',
+    authorName: 'Dharmander Singh',
+    authorRole: 'Founder & Lead Software Architect',
+    clientIndustry: 'B2B Software & Digital Brands · India & Global',
+    impactMetric: '< 1.2s',
+    impactLabel: 'Target Largest Contentful Paint on mid-tier mobile devices',
+    relatedHref: '/services/software-development',
+    relatedLabel: 'Custom Software Development Services',
+    imageKey: 'architecture',
+    highlights: [
+      'Always keep FAQ answers and client testimonials mounted in initial SSR HTML for Googlebot',
+      'Right-size responsive hero images with explicit `sizes` attributes and AVIF/WebP delivery',
+      'Connect Organization, LocalBusiness, Service, SoftwareApplication, and FAQPage via JSON-LD @graph',
+    ],
+    sections: [
+      {
+        heading: 'Why Crawlable SSR HTML Matters More Than Visual Effects Alone',
+        paragraphs: [
+          'Modern motion libraries can accidentally hurt search visibility if text is split across spans without real spaces or if accordion answers are conditionally unmounted until clicked. At Tatvium, every headline, FAQ answer, and testimonial stays cleanly readable in the initial server-rendered HTML while still delivering smooth GPU-composited transitions.',
+        ],
+      },
+      {
+        heading: 'Disciplined Media Budgets & Structured Data Verification',
+        paragraphs: [
+          'Serving a 3840px desktop banner to a 390px smartphone destroys mobile LCP. Matching Next.js image `sizes` accurately to container widths, prioritizing only the primary above-the-fold visual, and emitting validated JSON-LD graphs (`Organization`, `LocalBusiness`, `Service`, `FAQPage`, and `Article`) creates durable organic search authority.',
+        ],
+      },
+    ],
   },
 ];
 
@@ -650,39 +920,6 @@ export const WHY_TATVIUM_PILLARS = [
       'Clear communication, predictable milestones, and direct WhatsApp collaboration whenever you want to review progress or explore new ideas.',
   },
 ] as const;
-
-export const PREBUILT_GOOGLE_REVIEWS: PrebuiltReviewTemplate[] = [
-  {
-    id: 'software-excellence',
-    category: 'Software & Web',
-    headline: 'Premium Quality & Fast Delivery',
-    text: 'Working with Tatvium (tatvium.com) was an exceptional experience. Their team understood our business requirements clearly, delivered a fast, responsive, and SEO-friendly platform on schedule, and maintained smooth communication throughout.',
-  },
-  {
-    id: 'restaurant-system',
-    category: 'Restaurant System',
-    headline: 'Seamless Table Booking & Order Flow',
-    text: 'Tatvium’s Restaurant Management System transformed our daily dining operations. Table reservations, live kitchen order tracking, and billing now run effortlessly with zero confusion during busy hours. Highly recommended!',
-  },
-  {
-    id: 'ecommerce-store',
-    category: 'Custom E-Commerce',
-    headline: 'Luxury Storefront & Higher Conversions',
-    text: 'Tatvium built our custom e-commerce store with remarkable design clarity and blazing mobile speed. Checkout is effortless for our customers, and managing products and orders has never been easier.',
-  },
-  {
-    id: 'gym-software',
-    category: 'Gym Software',
-    headline: 'Effortless Workout Plans & Attendance',
-    text: 'Our fitness studio switched to Tatvium’s Gym Management Software and saw immediate results. Personalized workout plans, instant attendance tracking, and renewal reminders have elevated both member satisfaction and retention.',
-  },
-  {
-    id: 'ui-ux-mobile',
-    category: 'Mobile & UI/UX',
-    headline: 'Thoughtful Design & Reliable Engineering',
-    text: 'The UI/UX craft and technical precision at Tatvium truly stand out. Our mobile app and website look refined, load smoothly across every screen size, and give our brand genuine credibility.',
-  },
-];
 
 export const HOME_FAQS: FaqItem[] = [
   {

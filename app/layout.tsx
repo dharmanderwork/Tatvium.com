@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
-import { BRAND_INFO, PRODUCTS, SERVICES } from '@/lib/tatvium-data';
+import { buildOrganizationGraph } from '@/lib/tatvium-schema';
 import { resolveSiteUrl } from '@/lib/tatvium-utils';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -28,6 +28,9 @@ const baseUrl = resolveSiteUrl({
   VERCEL_URL: process.env.VERCEL_URL,
 });
 
+const SITE_DESCRIPTION =
+  'Tatvium builds fast custom software, mobile apps, UI/UX design, and ready Restaurant, E-Commerce & Gym management systems for growing businesses.';
+
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
@@ -40,36 +43,31 @@ export const metadata: Metadata = {
     default: 'Tatvium — Software Development, Mobile Apps & Business Products',
     template: '%s | Tatvium',
   },
-  description:
-    'Tatvium (tatvium.com) crafts luxury custom software, mobile apps, UI/UX design, and ready-to-deploy Restaurant, E-Commerce, and Gym Management systems.',
-  keywords: [
-    'Tatvium',
-    'tatvium.com',
-    'software development company',
-    'mobile app creation',
-    'custom UI UX design',
-    'restaurant management system',
-    'table booking software',
-    'custom e-commerce store',
-    'gym management software',
-    'complete business software solutions',
-  ],
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: 'website',
+    locale: 'en_IN',
     siteName: 'Tatvium',
     title: 'Tatvium — Software Development, Mobile Apps & Business Products',
-    description:
-      'Bespoke software development, mobile apps, custom UI/UX design, and flagship Restaurant, E-Commerce, and Gym Management software by Tatvium.',
-    url: baseUrl,
+    description: SITE_DESCRIPTION,
+    url: '/',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Tatvium — Custom Software, Mobile Apps, Restaurant, E-Commerce & Gym Software',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tatvium — Software Development & Digital Product Studio',
-    description:
-      'Technology built around the core of your vision. Explore Tatvium services and turnkey business software products.',
+    title: 'Tatvium — Software Development, Mobile Apps & Business Products',
+    description: SITE_DESCRIPTION,
+    images: ['/twitter-image'],
   },
   robots: {
     index: true,
@@ -77,61 +75,8 @@ export const metadata: Metadata = {
   },
 };
 
-function buildJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${BRAND_INFO.url}/#organization`,
-        name: BRAND_INFO.legalName,
-        alternateName: BRAND_INFO.name,
-        url: BRAND_INFO.url,
-        email: BRAND_INFO.email,
-        telephone: `+91-${BRAND_INFO.phoneRaw}`,
-        sameAs: [BRAND_INFO.instagramUrl, BRAND_INFO.linkedinUrl],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${BRAND_INFO.url}/#website`,
-        url: BRAND_INFO.url,
-        name: BRAND_INFO.name,
-        publisher: { '@id': `${BRAND_INFO.url}/#organization` },
-      },
-      {
-        '@type': 'ItemList',
-        name: 'Tatvium Software Services & Products',
-        itemListElement: [
-          ...SERVICES.map((service, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            item: {
-              '@type': 'Service',
-              name: service.title,
-              description: service.shortDesc,
-              provider: { '@id': `${BRAND_INFO.url}/#organization` },
-            },
-          })),
-          ...PRODUCTS.map((product, index) => ({
-            '@type': 'ListItem',
-            position: SERVICES.length + index + 1,
-            item: {
-              '@type': 'SoftwareApplication',
-              name: product.name,
-              applicationCategory: 'BusinessApplication',
-              operatingSystem: 'Web, iOS, Android',
-              description: product.summary,
-              publisher: { '@id': `${BRAND_INFO.url}/#organization` },
-            },
-          })),
-        ],
-      },
-    ],
-  };
-}
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const jsonLd = buildJsonLd();
+  const jsonLd = buildOrganizationGraph(baseUrl);
 
   return (
     <html lang="en" className={`${cormorant.variable} ${plusJakarta.variable}`}>

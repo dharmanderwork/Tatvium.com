@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
 import type { FaqItem } from '@/lib/tatvium-data';
+import { buildFaqSchema } from '@/lib/tatvium-schema';
 
 interface PageFaqSectionProps {
   kicker?: string;
@@ -14,6 +14,12 @@ interface PageFaqSectionProps {
   id?: string;
 }
 
+/**
+ * Crawlable, SSR-complete FAQ Accordion + FAQPage JSON-LD.
+ * All answers stay mounted in the initial DOM using smooth CSS grid-row collapse
+ * so Googlebot, Rich Results Test, and assistive technologies always read every
+ * question and complete answer cleanly.
+ */
 export function PageFaqSection({
   kicker = 'Frequently Asked Questions',
   heading = 'Clear answers to help you decide with confidence.',
@@ -23,19 +29,7 @@ export function PageFaqSection({
   id = 'faq',
 }: PageFaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((item) => ({
-      '@type': 'Question',
-      name: item.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.answer,
-      },
-    })),
-  };
+  const faqSchema = buildFaqSchema(faqs);
 
   const bgClass =
     variant === 'sand'
@@ -66,16 +60,18 @@ export function PageFaqSection({
             </p>
           </div>
 
-          {/* Right accordion list */}
+          {/* Right accordion list — ALL answers remain present in SSR DOM */}
           <div className="lg:col-span-8 divide-y divide-[#DFCEB5] rounded-2xl border border-[#DFCEB5] bg-[#FFFDF8] overflow-hidden">
             {faqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               const panelId = `${id}-panel-${idx}`;
+              const buttonId = `${id}-button-${idx}`;
 
               return (
                 <div key={item.question} className="px-6 sm:px-7">
                   <h3>
                     <button
+                      id={buttonId}
                       type="button"
                       aria-expanded={isOpen}
                       aria-controls={panelId}
@@ -92,22 +88,20 @@ export function PageFaqSection({
                     </button>
                   </h3>
 
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        id={panelId}
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <p className="pb-6 pr-4 text-sm sm:text-base leading-relaxed text-[#574D42]">
-                          {item.answer}
-                        </p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-6 pr-4 text-sm sm:text-base leading-relaxed text-[#574D42]">
+                        {item.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

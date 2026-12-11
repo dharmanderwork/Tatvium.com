@@ -4,9 +4,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from 'lucide-react';
 import { BRAND_INFO, PRODUCTS } from '@/lib/tatvium-data';
+import { buildProductPageGraph } from '@/lib/tatvium-schema';
 import {
   buildQuickConnectWhatsAppUrl,
   getProductBySlug,
+  resolveSiteUrl,
 } from '@/lib/tatvium-utils';
 import { MEDIA_ASSETS } from '@/components/MediaRegistry';
 import { InteractiveConcierge } from '@/components/InteractiveConcierge';
@@ -30,13 +32,16 @@ export async function generateMetadata({
     return { title: 'Product Not Found' };
   }
 
+  const description = `${product.tagline}. Branded deployment by Tatvium (${BRAND_INFO.city}, India) — ${product.deploymentTime.toLowerCase()}.`;
+
   return {
     title: `${product.name} — ${product.categoryLabel} by Tatvium`,
-    description: `${product.summary} Branded deployment by Tatvium (${BRAND_INFO.domain}).`,
+    description,
     alternates: { canonical: `/products/${product.slug}` },
     openGraph: {
       title: `${product.name} — Tatvium`,
-      description: product.tagline,
+      description,
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: product.name }],
     },
   };
 }
@@ -48,23 +53,16 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     notFound();
   }
 
+  const baseUrl = resolveSiteUrl({
+    APP_URL: process.env.APP_URL,
+    VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    VERCEL_URL: process.env.VERCEL_URL,
+  });
+
   const productImage = MEDIA_ASSETS.products[product.imageKey];
   const connectUrl = buildQuickConnectWhatsAppUrl(product.whatsappInquiryLabel);
   const otherProducts = PRODUCTS.filter((item) => item.slug !== product.slug);
-
-  const softwareJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: product.name,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web, iOS, Android',
-    description: product.description,
-    publisher: {
-      '@type': 'Organization',
-      name: BRAND_INFO.legalName,
-      url: BRAND_INFO.url,
-    },
-  };
+  const softwareJsonLd = buildProductPageGraph(baseUrl, product);
 
   return (
     <>

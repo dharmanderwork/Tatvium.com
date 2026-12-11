@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type PointerEvent } from 'react';
+import { Fragment, useRef, useState, type PointerEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -54,8 +54,8 @@ const COMMAND_WORLDS: readonly CommandWorld[] = [
     domain: 'Bespoke Engineering Suite',
     title: 'Full-Stack Web, Mobile & Custom UI/UX',
     cadence: 'Milestone-driven delivery · 100% code ownership',
-    href: '/services',
-    ctaLabel: 'Explore Services',
+    href: '/services/software-development',
+    ctaLabel: 'Custom Software Services',
     imageSrc: MEDIA_ASSETS.heroArchitecture,
     imageAlt:
       'Modern architectural concrete and bronze glass headquarters representing Tatvium software engineering',
@@ -319,23 +319,22 @@ export function HomeHeroShowcase() {
 
           <h1 className="mt-6 font-serif text-[clamp(2.55rem,5.5vw,5rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#FAF3E6] text-balance">
             {HERO_WORDS_PRIMARY.map((word, idx) => (
-              <span
-                key={`${word}-${idx}`}
-                className="inline-block overflow-hidden align-bottom mr-[0.22em] pb-[0.15em] -mb-[0.15em] pt-[0.04em] -mt-[0.04em]"
-              >
-                <motion.span
-                  initial={prefersReducedMotion ? false : { y: '105%', opacity: 0 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  transition={{
-                    duration: 0.55,
-                    delay: 0.04 + idx * 0.04,
-                    ease: [0.16, 1, 0.3, 1],
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-              </span>
+              <Fragment key={`${word}-${idx}`}>
+                <span className="inline-block overflow-hidden align-bottom pb-[0.15em] -mb-[0.15em] pt-[0.04em] -mt-[0.04em]">
+                  <motion.span
+                    initial={prefersReducedMotion ? false : { y: '105%', opacity: 0 }}
+                    animate={{ y: '0%', opacity: 1 }}
+                    transition={{
+                      duration: 0.55,
+                      delay: 0.04 + idx * 0.04,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="inline-block"
+                  >
+                    {word}
+                  </motion.span>
+                </span>{' '}
+              </Fragment>
             ))}
             <span className="relative inline-block overflow-hidden align-bottom pb-[0.15em] -mb-[0.15em] pt-[0.04em] -mt-[0.04em]">
               <motion.span
@@ -506,7 +505,9 @@ export function HomeHeroShowcase() {
                       alt={activeWorld.imageAlt}
                       fill
                       priority={activeWorld.id === 'software'}
-                      sizes="(max-width: 1024px) 100vw, 660px"
+                      fetchPriority={activeWorld.id === 'software' ? 'high' : 'auto'}
+                      quality={80}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 88vw, 660px"
                       referrerPolicy="no-referrer"
                       className="object-cover"
                     />

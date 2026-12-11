@@ -1,7 +1,9 @@
 import {
   BRAND_INFO,
+  CASE_STUDIES,
   PRODUCTS,
   SERVICES,
+  type CaseStudyArticle,
   type ProductCategory,
   type ProductItem,
   type ServiceItem,
@@ -252,6 +254,13 @@ export function getServiceBySlug(slug: string): ServiceItem | undefined {
  */
 export function getProductBySlug(slug: string): ProductItem | undefined {
   return PRODUCTS.find((product) => product.slug === slug);
+}
+
+/**
+ * Finds a case study or engineering guide by its URL slug.
+ */
+export function getCaseStudyBySlug(slug: string): CaseStudyArticle | undefined {
+  return CASE_STUDIES.find((article) => article.slug === slug);
 }
 
 /**

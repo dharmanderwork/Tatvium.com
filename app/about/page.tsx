@@ -3,15 +3,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Code2, Cog, Lightbulb, Rocket, ShieldCheck } from 'lucide-react';
 import tatviumStackedLogo from '@/public/assets/aistudio/1_20261205_003103_0000_d4f245ba.png';
-import { ABOUT_FAQS, COMPANY_METRICS, PROCESS_STEPS } from '@/lib/tatvium-data';
+import {
+  ABOUT_FAQS,
+  BRAND_INFO,
+  COMPANY_METRICS,
+  PROCESS_STEPS,
+  STUDIO_LEADERSHIP,
+} from '@/lib/tatvium-data';
 import { MotionReveal } from '@/components/MotionReveal';
 import { PageFaqSection } from '@/components/PageFaqSection';
 import { ClosingCtaBanner } from '@/components/ClosingCtaBanner';
 
 export const metadata: Metadata = {
-  title: 'About Tatvium — Our Philosophy, Craft & Delivery Process',
+  title: 'About Tatvium — Our Noida Studio, Leadership & Delivery Process',
   description:
-    'Learn how Tatvium (tatvium.com) blends disciplined software architecture with luxury digital design to build dependable web, mobile, and business systems.',
+    'Meet the leadership and engineering team behind Tatvium in Noida, India—crafting fast custom software, mobile apps, and turnkey business platforms.',
   alternates: { canonical: '/about' },
 };
 
@@ -130,6 +136,56 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Studio Leadership — Real E-E-A-T Accountability */}
+      <section className="bg-[#F2E6D0] py-16 sm:py-20 border-y border-[#E3D3BA]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="max-w-2xl mb-10">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
+              Studio Leadership · {BRAND_INFO.city}, {BRAND_INFO.countryName}
+            </p>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#15120F] text-balance">
+              Senior architects accountable for every line shipped.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#52483E]">
+              Operating from {BRAND_INFO.streetAddress}, {BRAND_INFO.city},{' '}
+              {BRAND_INFO.region} ({BRAND_INFO.postalCode}), our leadership team stays directly
+              involved from architecture scoping through production launch.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {STUDIO_LEADERSHIP.map((leader) => (
+              <article
+                key={leader.name}
+                className="rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] p-6 sm:p-7 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      aria-hidden="true"
+                      className="flex h-12 w-12 items-center justify-center rounded-full bg-[#12100E] font-serif text-base font-semibold text-[#E5B889] shrink-0"
+                    >
+                      {leader.name
+                        .split(' ')
+                        .map((part) => part[0])
+                        .join('')}
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-[#171411]">{leader.name}</h3>
+                      <p className="text-xs font-medium text-[#A86A3A]">{leader.role}</p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-[#574D42]">{leader.bio}</p>
+                </div>
+                <p className="mt-5 pt-4 border-t border-[#EFE3D0] text-xs text-[#6B5F52]">
+                  Focus: {leader.specialty}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -12,9 +12,11 @@ import {
   Smartphone,
 } from 'lucide-react';
 import { BRAND_INFO, SERVICES } from '@/lib/tatvium-data';
+import { buildServicePageGraph } from '@/lib/tatvium-schema';
 import {
   buildQuickConnectWhatsAppUrl,
   getServiceBySlug,
+  resolveSiteUrl,
 } from '@/lib/tatvium-utils';
 import { InteractiveConcierge } from '@/components/InteractiveConcierge';
 import { PageFaqSection } from '@/components/PageFaqSection';
@@ -44,13 +46,16 @@ export async function generateMetadata({
     return { title: 'Service Not Found' };
   }
 
+  const description = `${service.shortDesc} Engineered by Tatvium (${BRAND_INFO.city}, India) for speed, Core Web Vitals, and lasting growth.`;
+
   return {
-    title: `${service.title} Services — Tatvium`,
-    description: `${service.fullDesc} Partner with Tatvium (${BRAND_INFO.domain}) for ${service.title.toLowerCase()}.`,
+    title: `${service.seoAnchorLabel} — Tatvium`,
+    description,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: `${service.title} — Tatvium`,
-      description: service.shortDesc,
+      title: `${service.seoAnchorLabel} — Tatvium`,
+      description,
+      images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: service.seoAnchorLabel }],
     },
   };
 }
@@ -62,22 +67,16 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
     notFound();
   }
 
+  const baseUrl = resolveSiteUrl({
+    APP_URL: process.env.APP_URL,
+    VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    VERCEL_URL: process.env.VERCEL_URL,
+  });
+
   const Icon = SERVICE_ICONS[service.iconKey];
   const connectUrl = buildQuickConnectWhatsAppUrl(service.title);
   const otherServices = SERVICES.filter((item) => item.slug !== service.slug);
-
-  const serviceJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: service.title,
-    description: service.fullDesc,
-    provider: {
-      '@type': 'Organization',
-      name: BRAND_INFO.legalName,
-      url: BRAND_INFO.url,
-    },
-    areaServed: 'Worldwide',
-  };
+  const serviceJsonLd = buildServicePageGraph(baseUrl, service);
 
   return (
     <>

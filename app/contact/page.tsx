@@ -10,14 +10,13 @@ import {
 import { BRAND_INFO, CONTACT_FAQS } from '@/lib/tatvium-data';
 import { buildQuickConnectWhatsAppUrl } from '@/lib/tatvium-utils';
 import { InteractiveConcierge } from '@/components/InteractiveConcierge';
-import { GoogleReviewSection } from '@/components/GoogleReviewSection';
 import { PageFaqSection } from '@/components/PageFaqSection';
 import { NewsletterForm } from '@/components/NewsletterForm';
 
 export const metadata: Metadata = {
   title: 'Connect With Tatvium — Interactive Blueprint & Direct WhatsApp',
   description:
-    'Explore your tailored software blueprint in 30 seconds and connect directly with Tatvium (tatvium.com) on WhatsApp (+91 93553 24174), email, or Instagram @tatvium.com.',
+    'Explore your custom software blueprint in 30 seconds and connect directly with Tatvium in Noida, India on WhatsApp (+91 93553 24174) or email.',
   alternates: { canonical: '/contact' },
 };
 
@@ -127,18 +126,18 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   </span>
                   <ExternalLink className="h-3.5 w-3.5 text-[#8A7D6F]" aria-hidden="true" />
                 </a>
-                <p className="inline-flex items-center gap-2 text-xs text-[#6B5F52] pt-1">
-                  <MapPin className="h-3.5 w-3.5 text-[#A86A3A]" aria-hidden="true" />
-                  <span>{BRAND_INFO.location}</span>
+                <p className="inline-flex items-start gap-2 text-xs text-[#6B5F52] pt-1">
+                  <MapPin className="h-3.5 w-3.5 text-[#A86A3A] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    {BRAND_INFO.streetAddress}, {BRAND_INFO.city}, {BRAND_INFO.region}{' '}
+                    {BRAND_INFO.postalCode}, {BRAND_INFO.countryName}
+                  </span>
                 </p>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-      {/* Google Review Assistant */}
-      <GoogleReviewSection />
 
       {/* Contact Page FAQ */}
       <PageFaqSection

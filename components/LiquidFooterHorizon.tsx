@@ -547,9 +547,12 @@ export function LiquidFooterHorizon() {
                     <span>Instagram {BRAND_INFO.instagramHandle}</span>
                   </a>
                 </li>
-                <li className="inline-flex items-center gap-2.5 text-[#918577]">
-                  <MapPin className="h-4 w-4 text-[#C98A55] shrink-0" aria-hidden="true" />
-                  <span>{BRAND_INFO.location}</span>
+                <li className="inline-flex items-start gap-2.5 text-[#9F9384]">
+                  <MapPin className="h-4 w-4 text-[#C98A55] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    {BRAND_INFO.streetAddress}, {BRAND_INFO.city}, {BRAND_INFO.region}{' '}
+                    {BRAND_INFO.postalCode}, {BRAND_INFO.countryName}
+                  </span>
                 </li>
               </ul>
             </div>

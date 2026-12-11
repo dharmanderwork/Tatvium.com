@@ -14,13 +14,16 @@ import {
   Smartphone,
 } from 'lucide-react';
 import {
+  BRAND_INFO,
+  CASE_STUDIES,
   COMPANY_METRICS,
   HOME_FAQS,
   PRODUCTS,
   SERVICES,
   WHY_TATVIUM_PILLARS,
 } from '@/lib/tatvium-data';
-import { buildQuickConnectWhatsAppUrl } from '@/lib/tatvium-utils';
+import { buildHomePageGraph } from '@/lib/tatvium-schema';
+import { buildQuickConnectWhatsAppUrl, resolveSiteUrl } from '@/lib/tatvium-utils';
 import { MEDIA_ASSETS } from '@/components/MediaRegistry';
 import { MotionReveal } from '@/components/MotionReveal';
 import { HomeHeroShowcase } from '@/components/HomeHeroShowcase';
@@ -34,25 +37,39 @@ import {
   TiltCard3D,
 } from '@/components/PremiumInteractions';
 import { TestimonialSlider } from '@/components/TestimonialSlider';
-import { GoogleReviewSection } from '@/components/GoogleReviewSection';
 import { InteractiveConcierge } from '@/components/InteractiveConcierge';
 import { PageFaqSection } from '@/components/PageFaqSection';
 import { NewsletterForm } from '@/components/NewsletterForm';
 import { ClosingCtaBanner } from '@/components/ClosingCtaBanner';
 
+const HOME_DESCRIPTION =
+  'Tatvium builds fast custom software, mobile apps, UI/UX design, and ready Restaurant, E-Commerce & Gym management systems for growing businesses.';
+
 export const metadata: Metadata = {
   title: 'Tatvium — Software Development, Mobile Apps & Business Products',
-  description:
-    'Tatvium (tatvium.com) builds fast, SEO-first custom software, mobile apps, UI/UX design, and ready-to-launch Restaurant, Custom E-Commerce, and Gym Management systems.',
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: '/',
   },
   openGraph: {
     title: 'Tatvium — Software Development, Mobile Apps & Business Products',
-    description:
-      'Technology built around the core of your vision. Explore bespoke engineering services and turnkey business software from tatvium.com.',
+    description: HOME_DESCRIPTION,
     type: 'website',
     url: '/',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Tatvium — Custom Software, Mobile Apps, Restaurant, E-Commerce & Gym Software',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Tatvium — Software Development, Mobile Apps & Business Products',
+    description: HOME_DESCRIPTION,
+    images: ['/twitter-image'],
   },
 };
 
@@ -73,8 +90,19 @@ const SERVICE_BENTO_SPANS = [
 ] as const;
 
 export default function HomePage() {
+  const baseUrl = resolveSiteUrl({
+    APP_URL: process.env.APP_URL,
+    VERCEL_PROJECT_PRODUCTION_URL: process.env.VERCEL_PROJECT_PRODUCTION_URL,
+    VERCEL_URL: process.env.VERCEL_URL,
+  });
+  const homeJsonLd = buildHomePageGraph(baseUrl);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
+      />
       <ScrollProgressBeam />
       <HomeGsapOrchestrator />
 
@@ -210,12 +238,12 @@ export default function HomePage() {
                           </p>
                         </div>
 
-                        <div className="mt-6 pt-4 border-t border-[#26201A] flex items-center justify-between">
+                        <div className="mt-6 pt-4 border-t border-[#26201A] flex items-center justify-between gap-2">
                           <span className="text-xs font-medium text-[#C98A55] group-hover:text-[#F0C79E] transition-colors">
-                            Explore Service
+                            {service.seoAnchorLabel}
                           </span>
                           <ArrowRight
-                            className="h-4 w-4 text-[#C98A55] transition-transform duration-200 group-hover:translate-x-1"
+                            className="h-4 w-4 text-[#C98A55] shrink-0 transition-transform duration-200 group-hover:translate-x-1"
                             aria-hidden="true"
                           />
                         </div>
@@ -255,15 +283,22 @@ export default function HomePage() {
               </p>
 
               <p className="text-sm sm:text-base leading-relaxed text-[#52483E]">
-                No bloated agency layers, no recycled templates, and no hidden lock-ins. You
-                work directly with engineers who own architecture, performance, SEO, and
-                post-launch continuity.
+                Led by {BRAND_INFO.founderName} and our senior engineering team from{' '}
+                {BRAND_INFO.city}, {BRAND_INFO.region}, you work directly with architects who
+                own system reliability, Core Web Vitals speed, SEO, and post-launch continuity.
               </p>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-wrap items-center gap-4">
                 <MagneticCta href="/about" variant="obsidian">
-                  Know More About Tatvium
+                  Meet Tatvium Leadership &amp; Studio
                 </MagneticCta>
+                <Link
+                  href="/insights"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#A86A3A] transition-colors hover:text-[#171411]"
+                >
+                  <span>Read Client Case Studies</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </div>
             </MotionReveal>
 
@@ -397,14 +432,14 @@ export default function HomePage() {
                           </p>
                         </div>
 
-                        <div className="mt-6 pt-4 border-t border-[#EFE3D0] flex items-center justify-between gap-3">
+                        <div className="mt-6 pt-4 border-t border-[#EFE3D0] flex flex-wrap items-center justify-between gap-2.5">
                           <Link
                             href={`/products/${product.slug}`}
-                            className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[#171411] whitespace-nowrap transition-colors hover:text-[#A86A3A]"
+                            className="group/link inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#171411] transition-colors hover:text-[#A86A3A]"
                           >
-                            <span>Explore Product</span>
+                            <span>{product.seoAnchorLabel}</span>
                             <ArrowRight
-                              className="h-4 w-4 text-[#A86A3A] transition-transform duration-200 group-hover/link:translate-x-1"
+                              className="h-4 w-4 text-[#A86A3A] shrink-0 transition-transform duration-200 group-hover/link:translate-x-1"
                               aria-hidden="true"
                             />
                           </Link>
@@ -419,7 +454,7 @@ export default function HomePage() {
                               className="h-3.5 w-3.5 text-[#A86A3A]"
                               aria-hidden="true"
                             />
-                            <span>Connect to Know More</span>
+                            <span>WhatsApp Demo</span>
                           </a>
                         </div>
                       </div>
@@ -521,54 +556,136 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. TESTIMONIALS — Warm Ivory Trust Section (Social Proof Before Ask) */}
+      {/* 8. CLIENT TESTIMONIALS — All 4 Verified Client Stories Visible in SSR DOM */}
       <section className="bg-[#FAF3E6] py-16 sm:py-20 lg:py-24 border-b border-[#E5D7C1]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <MotionReveal className="lg:col-span-5 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-12">
+            <MotionReveal className="max-w-2xl space-y-3.5">
               <div className="flex items-center gap-3">
                 <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
-                  Testimonials
+                  Client Stories &amp; Proof
                 </p>
                 <span aria-hidden="true" className="h-px w-10 bg-[#D6BC9C]" />
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#15120F] text-balance">
-                Trusted by businesses across the{' '}
+                Trusted by founders across India &amp; the{' '}
                 <span className="text-[#A86A3A]">globe.</span>
               </h2>
 
               <p className="text-sm sm:text-base leading-relaxed text-[#52483E]">
-                Real partnerships and measurable operational results across hospitality,
-                custom e-commerce, fitness, and enterprise software.
+                Measured operational outcomes across hospitality, custom D2C e-commerce,
+                multi-branch fitness clubs, and enterprise software.
               </p>
+            </MotionReveal>
 
-              <div className="pt-2">
-                <MagneticCta href="#solution-blueprint" variant="obsidian">
-                  Build Your Blueprint
-                </MagneticCta>
+            <MagneticCta
+              href="#solution-blueprint"
+              variant="obsidian"
+              className="self-start md:self-auto"
+            >
+              Build Your Blueprint
+            </MagneticCta>
+          </div>
+
+          <TestimonialSlider />
+        </div>
+      </section>
+
+      {/* 9. CASE STUDIES & ENGINEERING GUIDES — E-E-A-T Proof & Organic Search Authority */}
+      <section className="bg-[#F2E6D0] py-16 sm:py-20 lg:py-24 border-b border-[#E3D3BA]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 sm:mb-12">
+            <MotionReveal className="max-w-2xl space-y-3">
+              <div className="flex items-center gap-3">
+                <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
+                  Case Studies &amp; Guides
+                </p>
+                <span aria-hidden="true" className="h-px w-10 bg-[#CFAE88]" />
               </div>
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#15120F] text-balance">
+                Documented builds &amp; engineering{' '}
+                <span className="text-[#A86A3A]">playbooks.</span>
+              </h2>
+              <p className="text-sm sm:text-base leading-relaxed text-[#52483E]">
+                Explore real architectural breakdowns—from restaurant management software in
+                India to sub-second custom e-commerce and Core Web Vitals optimization.
+              </p>
             </MotionReveal>
 
-            <MotionReveal delay={0.1} className="lg:col-span-7">
-              <TestimonialSlider />
-            </MotionReveal>
+            <MagneticCta
+              href="/insights"
+              variant="obsidian"
+              className="self-start md:self-auto"
+            >
+              Explore All Case Studies
+            </MagneticCta>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {CASE_STUDIES.map((study) => (
+              <article
+                key={study.slug}
+                className="group flex h-full flex-col justify-between rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] p-6 sm:p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C98A55]"
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-semibold text-[#9A5E31]">
+                      {study.type} · {study.category}
+                    </span>
+                    <span className="text-[#6B5F52] tabular-nums">{study.readTime}</span>
+                  </div>
+
+                  <h3 className="mt-3 font-serif text-2xl font-semibold leading-snug text-[#171411]">
+                    <Link
+                      href={`/insights/${study.slug}`}
+                      className="transition-colors hover:text-[#A86A3A]"
+                    >
+                      {study.title}
+                    </Link>
+                  </h3>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#574D42]">
+                    {study.excerpt}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#EFE3D0] flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-semibold text-[#171411]">
+                      {study.impactMetric} · {study.clientIndustry}
+                    </p>
+                    <p className="text-[11px] text-[#6B5F52]">
+                      By {study.authorName}, {study.authorRole}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={`/insights/${study.slug}`}
+                    className="group/read inline-flex items-center gap-1.5 text-xs font-semibold text-[#A86A3A] whitespace-nowrap transition-colors hover:text-[#171411]"
+                  >
+                    <span>Read {study.type}</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover/read:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 9. INTERACTIVE SOLUTION BLUEPRINT EXPLORER — High-Intent Zero-Form Conversion */}
+      {/* 10. INTERACTIVE SOLUTION BLUEPRINT EXPLORER — High-Intent Zero-Form Conversion */}
       <section
         id="solution-blueprint"
-        className="scroll-mt-24 bg-[#F2E6D0] py-16 sm:py-20 lg:py-24 border-b border-[#E3D3BA]"
+        className="scroll-mt-24 bg-[#FAF3E6] py-16 sm:py-20 lg:py-24 border-b border-[#E5D7C1]"
       >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <InteractiveConcierge />
         </div>
       </section>
-
-      {/* 9. PRE-BUILT GOOGLE REVIEW ASSISTANT — One-Click Copy & GMB Redirect */}
-      <GoogleReviewSection />
 
       {/* 10. HOME FAQ — Page-Specific Answers + FAQPage Schema */}
       <PageFaqSection
