@@ -289,13 +289,13 @@ export interface TrishulaHorizonMetrics {
 export function computeTrishulaHorizonMetrics(progress: number): TrishulaHorizonMetrics {
   const t = Math.min(1, Math.max(0, Number.isFinite(progress) ? progress : 0));
   return {
-    emblemY: Number((64 * (1 - t)).toFixed(2)),
-    emblemScale: Number((0.9 + 0.1 * t).toFixed(3)),
-    glowOpacity: Number((0.18 + 0.82 * t).toFixed(3)),
-    glowScale: Number((0.76 + 0.34 * t).toFixed(3)),
-    backWaveX: Number((-32 + 58 * t).toFixed(2)),
-    midWaveX: Number((28 - 56 * t).toFixed(2)),
-    rimOpacity: Number((0.32 + 0.68 * t).toFixed(3)),
+    emblemY: Number((120 * (1 - t)).toFixed(2)),
+    emblemScale: Number((0.86 + 0.14 * t).toFixed(3)),
+    glowOpacity: Number((0.2 + 0.8 * t).toFixed(3)),
+    glowScale: Number((0.76 + 0.36 * t).toFixed(3)),
+    backWaveX: Number((-42 + 76 * t).toFixed(2)),
+    midWaveX: Number((36 - 70 * t).toFixed(2)),
+    rimOpacity: Number((0.3 + 0.7 * t).toFixed(3)),
   };
 }
 

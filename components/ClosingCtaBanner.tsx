@@ -17,15 +17,17 @@ export function ClosingCtaBanner({
 }: ClosingCtaBannerProps) {
   return (
     <section className="relative overflow-hidden bg-[#12100E] border-t border-[#26201A]">
-      <div className="absolute inset-0">
-        <Image
-          src={MEDIA_ASSETS.ctaWavesBackdrop}
-          alt=""
-          fill
-          sizes="100vw"
-          referrerPolicy="no-referrer"
-          className="object-cover opacity-55"
-        />
+      <div className="absolute inset-0 overflow-hidden">
+        <div data-gsap="cta-backdrop" className="absolute inset-0 will-change-transform">
+          <Image
+            src={MEDIA_ASSETS.ctaWavesBackdrop}
+            alt=""
+            fill
+            sizes="100vw"
+            referrerPolicy="no-referrer"
+            className="object-cover opacity-55"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#12100E]/92 via-[#12100E]/75 to-[#12100E]/88"

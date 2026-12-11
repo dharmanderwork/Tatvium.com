@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { MEDIA_ASSETS } from './MediaRegistry';
 import { MagneticCta } from './PremiumInteractions';
+import { HeroThreeCanvas } from './HeroThreeCanvas';
 
 interface DeckModule {
   label: string;
@@ -282,13 +283,22 @@ export function HomeHeroShowcase() {
         className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[360px] max-w-[920px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,138,85,0.22),transparent_70%)] blur-2xl"
       />
 
+      {/* Interactive Three.js 3D Architectural Core & Burnished Copper Orbital Sculpture */}
+      <HeroThreeCanvas activeWorldIndex={worldIndex} />
+
+      {/* Subtle readability scrim behind centered headline (no backdrop-blur over WebGL) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_62%_42%_at_50%_22%,rgba(13,11,9,0.52),transparent_78%)]"
+      />
+
       {/* Pointer-following subtle copper light field (mouse only) */}
       <motion.div
         aria-hidden="true"
         style={{ background: canvasGlow }}
         animate={{ opacity: heroHovered && !prefersReducedMotion ? 1 : 0 }}
         transition={{ duration: 0.35 }}
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 z-[3]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">

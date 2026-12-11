@@ -145,8 +145,8 @@ test('computeTrishulaHorizonMetrics maps continuous scroll progress smoothly and
   const mid = computeTrishulaHorizonMetrics(0.5);
   const full = computeTrishulaHorizonMetrics(1);
 
-  assert.equal(start.emblemY, 64);
-  assert.equal(mid.emblemY, 32);
+  assert.equal(start.emblemY, 120);
+  assert.equal(mid.emblemY, 60);
   assert.equal(full.emblemY, 0);
   assert.ok(start.glowOpacity < mid.glowOpacity && mid.glowOpacity < full.glowOpacity);
   assert.ok(start.backWaveX < full.backWaveX);

@@ -21,6 +21,16 @@
     color: #171411;
   }
 
+  /* Prevent native smooth-scroll from fighting Lenis RAF interpolation */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: #faf3e6;
@@ -38,6 +48,29 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Native CSS Scroll-Driven Animations (progressive enhancement, compositor-only) */
+@keyframes tatvium-scroll-hairline {
+  from {
+    transform: scaleX(0.25);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-driven-hairline {
+      transform-origin: left center;
+      animation: tatvium-scroll-hairline linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 38%;
     }
   }
 }

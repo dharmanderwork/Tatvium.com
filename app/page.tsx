@@ -24,6 +24,7 @@ import { buildQuickConnectWhatsAppUrl } from '@/lib/tatvium-utils';
 import { MEDIA_ASSETS } from '@/components/MediaRegistry';
 import { MotionReveal } from '@/components/MotionReveal';
 import { HomeHeroShowcase } from '@/components/HomeHeroShowcase';
+import { HomeGsapOrchestrator } from '@/components/HomeGsapOrchestrator';
 import { HomeProcessInteractive } from '@/components/HomeProcessInteractive';
 import {
   CountUpMetric,
@@ -75,8 +76,9 @@ export default function HomePage() {
   return (
     <>
       <ScrollProgressBeam />
+      <HomeGsapOrchestrator />
 
-      {/* 1. HERO SECTION — Supahero Typography + Interactive 3D Spatial Showcase */}
+      {/* 1. HERO SECTION — Three.js 3D Core + Supahero Typography + Interactive 3D Command Deck */}
       <HomeHeroShowcase />
 
       {/* 2. TRUST & TECHNOLOGY AUTHORITY STRIP — Instant B2B Credibility */}
@@ -84,7 +86,10 @@ export default function HomePage() {
         aria-label="Industries and engineering standards"
         className="bg-[#F4E9D6] border-b border-[#E3D3BA] py-5"
       >
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 text-xs sm:text-[13px]">
+        <div
+          data-gsap="trust-strip"
+          className="mx-auto max-w-[1280px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 text-xs sm:text-[13px] will-change-transform"
+        >
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[#52483E]">
             <span className="font-semibold text-[#A86A3A] tracking-[0.06em]">
               Industries Powered
@@ -134,7 +139,10 @@ export default function HomePage() {
                 <p className="text-xs font-semibold tracking-[0.14em] text-[#C98A55]">
                   Our Services
                 </p>
-                <span aria-hidden="true" className="h-px w-10 bg-[#4A3B2D]" />
+                <span
+                  aria-hidden="true"
+                  className="scroll-driven-hairline h-px w-10 bg-[#4A3B2D]"
+                />
               </div>
 
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold leading-tight text-[#FAF3E6] text-balance">
@@ -166,10 +174,10 @@ export default function HomePage() {
                 const Icon = SERVICE_ICONS[service.iconKey];
                 const bentoSpan = SERVICE_BENTO_SPANS[idx] ?? 'lg:col-span-6';
                 return (
-                  <MotionReveal
+                  <div
                     key={service.slug}
-                    delay={idx * 0.06}
-                    className={bentoSpan}
+                    data-gsap="service-card"
+                    className={`${bentoSpan} will-change-transform`}
                   >
                     <SpotlightSurface
                       tone="dark"
@@ -213,7 +221,7 @@ export default function HomePage() {
                         </div>
                       </Link>
                     </SpotlightSurface>
-                  </MotionReveal>
+                  </div>
                 );
               })}
             </div>
@@ -276,7 +284,7 @@ export default function HomePage() {
               </div>
 
               <div className="divide-y divide-[#E5D7C1]">
-                <div className="pb-5">
+                <div data-gsap="about-row" className="pb-5 will-change-transform">
                   <p className="text-sm sm:text-base font-semibold text-[#171411]">
                     100% Source Code &amp; Brand Ownership
                   </p>
@@ -286,7 +294,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="py-5">
+                <div data-gsap="about-row" className="py-5 will-change-transform">
                   <p className="text-sm sm:text-base font-semibold text-[#171411]">
                     Engineered for Speed &amp; Google SEO
                   </p>
@@ -296,7 +304,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-5">
+                <div data-gsap="about-row" className="pt-5 will-change-transform">
                   <p className="text-sm sm:text-base font-semibold text-[#171411]">
                     Direct Founder &amp; Engineering Accountability
                   </p>
@@ -342,7 +350,11 @@ export default function HomePage() {
               const whatsappUrl = buildQuickConnectWhatsAppUrl(product.whatsappInquiryLabel);
 
               return (
-                <MotionReveal key={product.slug} delay={idx * 0.08} className="h-full">
+                <div
+                  key={product.slug}
+                  data-gsap="product-card"
+                  className="h-full will-change-transform"
+                >
                   <TiltCard3D maxTilt={3.2} className="rounded-xl">
                     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] transition-all duration-200 hover:border-[#C98A55] hover:shadow-[0_24px_52px_-28px_rgba(22,19,16,0.32)]">
                       <Link
@@ -413,7 +425,7 @@ export default function HomePage() {
                       </div>
                     </article>
                   </TiltCard3D>
-                </MotionReveal>
+                </div>
               );
             })}
           </div>
@@ -440,7 +452,11 @@ export default function HomePage() {
             {WHY_TATVIUM_PILLARS.map((pillar, idx) => {
               const Icon = PILLAR_ICONS[idx] ?? Gauge;
               return (
-                <MotionReveal key={pillar.number} delay={idx * 0.06} className="h-full">
+                <div
+                  key={pillar.number}
+                  data-gsap="pillar-card"
+                  className="h-full will-change-transform"
+                >
                   <SpotlightSurface
                     tone="light"
                     className="h-full rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C98A55]"
@@ -460,7 +476,7 @@ export default function HomePage() {
                       {pillar.description}
                     </p>
                   </SpotlightSurface>
-                </MotionReveal>
+                </div>
               );
             })}
           </div>

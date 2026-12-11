@@ -5,6 +5,7 @@ import { resolveSiteUrl } from '@/lib/tatvium-utils';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
+import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import './globals.css';
 
 const cormorant = Cormorant_Garamond({
@@ -142,10 +143,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <WhatsAppFloat />
+        <SmoothScrollProvider>
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <WhatsAppFloat />
+        </SmoothScrollProvider>
       </body>
     </html>
   );
