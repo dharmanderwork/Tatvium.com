@@ -17,16 +17,9 @@ const WORLD_TILTS: readonly [number, number][] = [
 ];
 
 /**
- * Interactive Three.js 3D Architectural Core & Copper Orbital Field for the Tatvium Hero.
- *
- * - Composite multi-part procedural sculpture (`THREE.Group`):
- *   1. Faceted brushed-obsidian architectural core + precision copper edge lattice
- *   2. Counter-rotating metallic burnished-copper orbital rings (RoomEnvironment PBR)
- *   3. 120 instanced copper-gold orbital precision nodes (`THREE.InstancedMesh`)
- * - Strictly follows software-WebGL (`isSoftwareGl`) safety rules:
- *   reads GPU renderer string, caps pixel ratio at 1 on SwiftShader, paces continuous
- *   frames via `afterDraw` fence sync, pauses automatically when scrolled out of view,
- *   and renders a crisp still frame under `prefers-reduced-motion`.
+ * Interactive Three.js 3D Architectural Core & Blue-Silver Orbital Sculpture
+ * Tuned to Apple DESIGN.md Snow (#F5F5F7) light canvas with Deep Blue (#00224D),
+ * Vivid Blue (#0071E3), and satin anodized aluminum PBR materials.
  */
 export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -44,7 +37,6 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Detect software WebGL (SwiftShader/llvmpipe) strictly from renderer string
     const isSoftwareGl = (() => {
       try {
         const probeCanvas = document.createElement('canvas');
@@ -73,7 +65,7 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.08;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = false;
@@ -84,17 +76,17 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
     canvas.style.display = 'block';
     container.appendChild(canvas);
 
-    // Scene, Camera & Atmospheric Fog
+    // Scene, Camera & Light Snow Atmospheric Fog
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x0d0b09, 0.068);
+    scene.fog = new THREE.FogExp2(0xf5f5f7, 0.048);
 
     const width = Math.max(container.clientWidth, 320);
     const height = Math.max(container.clientHeight, 320);
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 60);
-    camera.position.set(0, 0.45, 9.2);
+    camera.position.set(0, 0.45, 9.4);
     renderer.setSize(width, height, false);
 
-    // Procedural Studio Environment Map for rich metallic copper PBR reflections
+    // Studio RoomEnvironment for crisp aluminum & sapphire metallic reflections
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
@@ -102,109 +94,106 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    // Warm/Cool Studio 3-Point Lighting Rig
-    const hemiLight = new THREE.HemisphereLight(0x8899b8, 0x2a1c12, 0.75);
+    // Bright Apple Studio 3-Point Lighting Rig
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0xd2d2d7, 1.15);
     scene.add(hemiLight);
 
-    const warmKeyLight = new THREE.DirectionalLight(0xffcb96, 2.4);
-    warmKeyLight.position.set(5.5, 6.2, 5.0);
-    scene.add(warmKeyLight);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.9);
+    keyLight.position.set(5.5, 6.2, 5.5);
+    scene.add(keyLight);
 
-    const copperRimLight = new THREE.DirectionalLight(0xd89b67, 1.85);
-    copperRimLight.position.set(-6.0, -2.5, -4.5);
-    scene.add(copperRimLight);
+    const sapphireRimLight = new THREE.DirectionalLight(0x0071e3, 1.45);
+    sapphireRimLight.position.set(-6.0, -2.5, -4.5);
+    scene.add(sapphireRimLight);
 
-    // Root sculpture group (positioned behind the hero headline/deck focal zone)
     const sculptureGroup = new THREE.Group();
-    sculptureGroup.position.set(0, 1.35, -0.6);
+    sculptureGroup.position.set(0, 1.45, -0.8);
     scene.add(sculptureGroup);
 
-    // 1. Primary Silhouette: Faceted Brushed Obsidian Architectural Core
-    const coreGeo = new THREE.OctahedronGeometry(1.55, 0);
+    // 1. Primary Silhouette: Faceted Satin Anodized Silver-Blue Core
+    const coreGeo = new THREE.OctahedronGeometry(1.5, 0);
     const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x18130f,
-      metalness: 0.78,
-      roughness: 0.34,
+      color: 0xe2e8f0,
+      metalness: 0.65,
+      roughness: 0.24,
       flatShading: true,
-      envMapIntensity: 1.15,
+      envMapIntensity: 1.1,
     });
     const coreMesh = new THREE.Mesh(coreGeo, coreMat);
     sculptureGroup.add(coreMesh);
 
-    // Precision Molten-Copper Edge Wireframe Lattice framing the core
+    // Deep Blue (#00224D) Precision Edge Wireframe Lattice
     const edgeGeo = new THREE.EdgesGeometry(coreGeo);
     const edgeMat = new THREE.LineBasicMaterial({
-      color: 0xd89b67,
+      color: 0x00224d,
       transparent: true,
-      opacity: 0.58,
+      opacity: 0.36,
     });
     const coreEdges = new THREE.LineSegments(edgeGeo, edgeMat);
     coreEdges.scale.setScalar(1.015);
     sculptureGroup.add(coreEdges);
 
-    // Inner Glowing Tilak Diamond Core
+    // Inner Vivid Blue (#0071E3) Tilak Diamond Core
     const innerDiamondGeo = new THREE.OctahedronGeometry(0.54, 0);
     const innerDiamondMat = new THREE.MeshStandardMaterial({
-      color: 0xe6b27e,
-      emissive: 0xc98a55,
-      emissiveIntensity: 1.15,
-      metalness: 0.9,
+      color: 0x0071e3,
+      emissive: 0x0066cc,
+      emissiveIntensity: 0.65,
+      metalness: 0.85,
       roughness: 0.16,
     });
     const innerDiamond = new THREE.Mesh(innerDiamondGeo, innerDiamondMat);
     innerDiamond.scale.set(0.72, 1.35, 0.72);
     sculptureGroup.add(innerDiamond);
 
-    // 2. Secondary Read: Two Tilted Burnished Copper Orbital Rings
-    const outerRingGeo = new THREE.TorusGeometry(2.75, 0.022, 12, 96);
-    const copperRingMat = new THREE.MeshStandardMaterial({
-      color: 0xd89b67,
-      metalness: 0.94,
-      roughness: 0.18,
-      emissive: 0x5c3618,
-      emissiveIntensity: 0.45,
-      envMapIntensity: 1.4,
+    // 2. Secondary Read: Two Tilted Vivid Blue & Deep Blue Orbital Rings
+    const outerRingGeo = new THREE.TorusGeometry(2.8, 0.02, 12, 96);
+    const outerRingMat = new THREE.MeshStandardMaterial({
+      color: 0x0071e3,
+      metalness: 0.85,
+      roughness: 0.2,
+      emissive: 0x00224d,
+      emissiveIntensity: 0.22,
+      envMapIntensity: 1.25,
     });
-    const outerRing = new THREE.Mesh(outerRingGeo, copperRingMat);
+    const outerRing = new THREE.Mesh(outerRingGeo, outerRingMat);
     outerRing.rotation.set(Math.PI * 0.36, 0.25, 0);
     sculptureGroup.add(outerRing);
 
-    const innerRingGeo = new THREE.TorusGeometry(2.15, 0.015, 10, 80);
-    const bronzeRingMat = new THREE.MeshStandardMaterial({
-      color: 0xa86a3a,
-      metalness: 0.88,
-      roughness: 0.32,
-      emissive: 0x3b2210,
-      emissiveIntensity: 0.3,
+    const innerRingGeo = new THREE.TorusGeometry(2.2, 0.015, 10, 80);
+    const innerRingMat = new THREE.MeshStandardMaterial({
+      color: 0x00224d,
+      metalness: 0.82,
+      roughness: 0.28,
+      emissive: 0x001530,
+      emissiveIntensity: 0.15,
     });
-    const innerRing = new THREE.Mesh(innerRingGeo, bronzeRingMat);
+    const innerRing = new THREE.Mesh(innerRingGeo, innerRingMat);
     innerRing.rotation.set(-Math.PI * 0.28, -0.4, 0.3);
     sculptureGroup.add(innerRing);
 
     // 3. Accent Detail: 120 Precision Orbital Nodes via InstancedMesh (1 draw call)
     const NODE_COUNT = 120;
-    const nodeGeo = new THREE.OctahedronGeometry(0.036, 0);
+    const nodeGeo = new THREE.OctahedronGeometry(0.034, 0);
     const nodeMat = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      emissive: 0xb97b49,
-      emissiveIntensity: 0.65,
-      metalness: 0.85,
-      roughness: 0.25,
+      metalness: 0.75,
+      roughness: 0.22,
     });
     const nodesMesh = new THREE.InstancedMesh(nodeGeo, nodeMat, NODE_COUNT);
     nodesMesh.frustumCulled = false;
 
     const dummy = new THREE.Object3D();
     const colorScratch = new THREE.Color();
-    const palette = [0xf6d8b4, 0xd89b67, 0xa86a3a, 0x8a6445];
+    const palette = [0x0071e3, 0x0066cc, 0x00224d, 0x86868b];
 
     for (let i = 0; i < NODE_COUNT; i++) {
       const goldenAngle = i * 2.399963229728653;
-      const radius = 2.4 + (i % 7) * 0.42 + Math.sin(i * 1.7) * 0.28;
-      const y = ((i / NODE_COUNT) - 0.5) * 4.4;
+      const radius = 2.45 + (i % 7) * 0.44 + Math.sin(i * 1.7) * 0.28;
+      const y = (i / NODE_COUNT - 0.5) * 4.4;
       const x = Math.cos(goldenAngle) * radius;
       const z = Math.sin(goldenAngle) * radius * 0.72;
-      const s = 0.65 + (i % 5) * 0.22;
+      const s = 0.65 + (i % 5) * 0.2;
 
       dummy.position.set(x, y, z);
       dummy.rotation.set(i * 0.3, i * 0.5, 0);
@@ -223,7 +212,6 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
       renderer.compile(scene, camera);
     }
 
-    // Pointer + Scroll state tracked via plain numbers (zero React re-renders)
     let targetMouseX = 0;
     let targetMouseY = 0;
     let smoothMouseX = 0;
@@ -244,13 +232,15 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
     }
 
     function handleScroll() {
-      scrollFactor = Math.min(1, Math.max(0, window.scrollY / Math.max(window.innerHeight * 1.1, 1)));
+      scrollFactor = Math.min(
+        1,
+        Math.max(0, window.scrollY / Math.max(window.innerHeight * 1.1, 1)),
+      );
     }
 
     window.addEventListener('pointermove', handlePointerMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Pause WebGL render loop cleanly whenever Hero scrolls off-screen
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
@@ -295,7 +285,6 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
     canvas.addEventListener('webglcontextlost', handleContextLost);
     canvas.addEventListener('webglcontextrestored', handleContextRestored);
 
-    // Software-WebGL fence-synced pacer (never stalls headless Chromium or screenshots)
     function afterDraw(cb: () => void) {
       const gl = renderer.getContext();
       if (typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) {
@@ -341,13 +330,13 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
       );
       sculptureGroup.position.y = THREE.MathUtils.damp(
         sculptureGroup.position.y,
-        1.35 + Math.sin(elapsed * 0.7) * 0.12 - scrollFactor * 1.15,
+        1.45 + Math.sin(elapsed * 0.7) * 0.12 - scrollFactor * 1.15,
         4.0,
         dt,
       );
       sculptureGroup.position.z = THREE.MathUtils.damp(
         sculptureGroup.position.z,
-        -0.6 - scrollFactor * 1.8,
+        -0.8 - scrollFactor * 1.8,
         4.0,
         dt,
       );
@@ -378,7 +367,6 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
       scheduleNext();
     }
 
-    // Draw initial hero pose immediately
     renderFrame(0.016);
     if (!prefersReducedMotion) {
       scheduleNext();
@@ -402,9 +390,9 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
       innerDiamondGeo.dispose();
       innerDiamondMat.dispose();
       outerRingGeo.dispose();
-      copperRingMat.dispose();
+      outerRingMat.dispose();
       innerRingGeo.dispose();
-      bronzeRingMat.dispose();
+      innerRingMat.dispose();
       nodeGeo.dispose();
       nodeMat.dispose();
       envTarget.dispose();
@@ -421,7 +409,7 @@ export function HeroThreeCanvas({ activeWorldIndex }: HeroThreeCanvasProps) {
       ref={mountRef}
       aria-hidden="true"
       data-testid="hero-three-canvas"
-      className="pointer-events-none absolute inset-0 z-[1] opacity-85"
+      className="pointer-events-none absolute inset-0 z-[1] opacity-55"
     />
   );
 }

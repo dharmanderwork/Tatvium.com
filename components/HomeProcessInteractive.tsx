@@ -62,26 +62,25 @@ export function HomeProcessInteractive() {
   const progressRatio = activeIndex / Math.max(PROCESS_STEPS.length - 1, 1);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
       {/* Interactive 4-Step Connected Timeline */}
       <div className="relative">
-        {/* Base dark track + live animated copper progress beam */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute left-[12.5%] right-[12.5%] top-12 h-[1.5px] bg-[#2C241D]"
+          className="hidden lg:block absolute left-[12.5%] right-[12.5%] top-12 h-[1.5px] bg-white/15"
         >
           <motion.div
             initial={false}
             animate={{ scaleX: progressRatio }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="h-full w-full origin-left bg-gradient-to-r from-[#A86A3A] via-[#D89B67] to-[#E5B88B]"
+            transition={{ duration: 0.28, ease: [0.4, 0, 0.6, 1] }}
+            className="h-full w-full origin-left bg-[#0071E3]"
           />
         </div>
 
         <div
           role="tablist"
           aria-label="Tatvium engineering process milestones"
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 relative"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative"
         >
           {PROCESS_STEPS.map((step, idx) => {
             const Icon = PROCESS_ICONS[step.iconKey];
@@ -97,36 +96,36 @@ export function HomeProcessInteractive() {
                 aria-selected={isActive}
                 onClick={() => setActiveIndex(idx)}
                 onMouseEnter={() => setActiveIndex(idx)}
-                className={`group text-left sm:text-center flex sm:flex-col items-start sm:items-center gap-4 sm:gap-0 rounded-xl border p-4 sm:p-5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] ${
+                className={`group text-left sm:text-center flex sm:flex-col items-start sm:items-center gap-4 sm:gap-0 rounded-2xl border p-5 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                   isActive
-                    ? 'border-[#C98A55]/75 bg-[#1C1814] shadow-[0_16px_40px_-24px_rgba(201,138,85,0.45)]'
-                    : 'border-[#26201A] bg-[#161310]/80 hover:border-[#4A3B2D] hover:bg-[#1A1612]'
+                    ? 'border-[#0071E3] bg-[#1D1D1F]'
+                    : 'border-white/15 bg-[#0A0A0C] hover:border-white/30 hover:bg-[#141416]'
                 }`}
               >
                 <div
-                  className={`relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
+                  className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 ${
                     isActive
-                      ? 'border-[#D89B67] bg-[#241D16] text-[#E5B88B] scale-105 shadow-[0_0_24px_-4px_rgba(201,138,85,0.45)]'
+                      ? 'border-[#0071E3] bg-[#0071E3] text-[#FFFFFF]'
                       : isCompleted
-                        ? 'border-[#A86A3A]/70 bg-[#1B1713] text-[#C98A55]'
-                        : 'border-[#3A3026] bg-[#171411] text-[#A89C8E] group-hover:border-[#C98A55]/60 group-hover:text-[#C98A55]'
+                        ? 'border-[#0066CC] bg-[#00224D] text-[#FFFFFF]'
+                        : 'border-white/20 bg-[#000000] text-[#D2D2D7] group-hover:border-[#0071E3] group-hover:text-[#FFFFFF]'
                   }`}
                 >
-                  <Icon className="h-5 w-5" strokeWidth={1.6} aria-hidden="true" />
+                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 </div>
 
                 <div className="sm:mt-4">
                   <p
-                    className={`font-serif text-sm font-medium tabular-nums transition-colors ${
-                      isActive ? 'text-[#E5B88B]' : 'text-[#C98A55]'
+                    className={`text-[12px] font-semibold tabular-nums transition-colors duration-200 ${
+                      isActive ? 'text-[#66B2FF]' : 'text-[#A1A1A6]'
                     }`}
                   >
                     {step.number}
                   </p>
-                  <p className="mt-1 text-base font-semibold text-[#FAF3E6] leading-snug">
+                  <p className="mt-1 font-display text-[20px] font-semibold text-[#FFFFFF] leading-snug">
                     {step.title}
                   </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#A89C8E]">
+                  <p className="mt-1.5 text-[13px] leading-[1.45] text-[#D2D2D7]">
                     {step.description}
                   </p>
                 </div>
@@ -136,26 +135,26 @@ export function HomeProcessInteractive() {
         </div>
       </div>
 
-      {/* Live Phase Deliverables Panel */}
+      {/* Flat Phase Deliverables Panel */}
       <div
         role="tabpanel"
         aria-live="polite"
-        className="rounded-xl border border-[#2C241D] bg-[#181512] p-5 sm:p-6"
+        className="rounded-2xl border border-white/15 bg-[#111113] p-6"
       >
         <AnimatePresence mode="wait">
           <motion.div
             key={activeStep.number}
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.4, 0, 0.6, 1] }}
             className="flex flex-col md:flex-row md:items-center md:justify-between gap-5"
           >
             <div>
-              <p className="text-xs font-semibold tracking-[0.12em] text-[#C98A55]">
+              <p className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#66B2FF]">
                 Phase {activeStep.number} · {detail.cadence}
               </p>
-              <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-[#FAF3E6]">
+              <p className="mt-1 font-display text-[28px] font-normal leading-[1.14] tracking-[0.007em] text-[#FFFFFF]">
                 {activeStep.title}
               </p>
             </div>
@@ -164,10 +163,10 @@ export function HomeProcessInteractive() {
               {detail.deliverables.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2.5 text-xs sm:text-sm text-[#D6CBBF] leading-snug"
+                  className="flex items-start gap-2.5 text-[14px] text-[#F5F5F7] leading-snug"
                 >
                   <Check
-                    className="h-4 w-4 mt-0.5 shrink-0 text-[#C98A55]"
+                    className="h-4 w-4 mt-0.5 shrink-0 text-[#0071E3]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />

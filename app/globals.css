@@ -1,24 +1,48 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+:root {
+  --sk-fill-tertiary: #f5f5f7;
+  --sk-fill: #ffffff;
+  --sk-body-text-color: #1d1d1f;
+  --sk-body-text-secondary: #313131;
+  --sk-glyph-gray-secondary-alt-alpha: #444445;
+  --sk-fill-gray-tertiary-alpha: #00000029;
+  --sk-overlay: #0000007a;
+  --sk-overlay-strong: #d2d2d7a3;
+  --sk-primary: #00224d;
+  --sk-on-primary: #ffffff;
+  --sk-focus-color-alt: #000000;
+  --sk-focus-color: #0071e3;
+  --sk-focus-color-hover: #0076df;
+  --sk-body-link-color: #0066cc;
+  --sk-nav-link-color: #000000b8;
+  --sk-ease: cubic-bezier(0.4, 0, 0.6, 1);
+}
+
 @theme inline {
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --color-ivory: #faf3e6;
-  --color-ivory-deep: #f2e6d0;
-  --color-obsidian: #12100e;
-  --color-obsidian-soft: #1b1815;
-  --color-copper: #a86a3a;
-  --color-copper-light: #c98a55;
-  --color-ink: #171411;
-  --color-ink-muted: #574d42;
+  --font-display: "SF Pro Display", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "SF Pro Text", "SF Pro Icons", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-snow: #f5f5f7;
+  --color-surface-low: #ffffff;
+  --color-charcoal: #1d1d1f;
+  --color-graphite: #313131;
+  --color-graphite-muted: #444445;
+  --color-deep-blue: #00224d;
+  --color-vivid-blue: #0071e3;
+  --color-vivid-blue-hover: #0076df;
+  --color-apple-blue: #0066cc;
+  --color-inverse: #000000;
+  --color-hairline: #00000029;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf3e6;
-    color: #171411;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   /* Prevent native smooth-scroll from fighting Lenis RAF interpolation */
@@ -33,9 +57,15 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #faf3e6;
-    color: #171411;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
     overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
   }
 
   @media (prefers-reduced-motion: reduce) {

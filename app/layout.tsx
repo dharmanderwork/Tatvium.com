@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google';
 import { buildOrganizationGraph } from '@/lib/tatvium-schema';
 import { resolveSiteUrl } from '@/lib/tatvium-utils';
 import { SiteHeader } from '@/components/SiteHeader';
@@ -7,20 +6,6 @@ import { SiteFooter } from '@/components/SiteFooter';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider';
 import './globals.css';
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
 
 const baseUrl = resolveSiteUrl({
   APP_URL: process.env.APP_URL,
@@ -34,7 +19,7 @@ const SITE_DESCRIPTION =
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#FAF3E6',
+  themeColor: '#F5F5F7',
 };
 
 export const metadata: Metadata = {
@@ -79,10 +64,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = buildOrganizationGraph(baseUrl);
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${plusJakarta.variable}`}>
+    <html lang="en">
       <body
         suppressHydrationWarning
-        className="min-h-screen flex flex-col bg-[#FAF3E6] text-[#171411] antialiased selection:bg-[#C98A55]/25 selection:text-[#12100E]"
+        className="min-h-screen flex flex-col bg-[#F5F5F7] text-[#1D1D1F] font-sans antialiased selection:bg-[#0071E3]/15 selection:text-[#00224D]"
       >
         <script
           type="application/ld+json"

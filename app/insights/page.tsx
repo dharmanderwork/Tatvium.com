@@ -18,7 +18,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Case Studies & Engineering Guides — Tatvium',
     description: INSIGHTS_DESCRIPTION,
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Tatvium Case Studies & Engineering Guides' }],
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Tatvium Case Studies & Engineering Guides',
+      },
+    ],
   },
 };
 
@@ -58,22 +65,19 @@ export default function InsightsIndexPage() {
       />
 
       {/* Editorial Header */}
-      <section className="bg-[#FAF3E6] pt-14 pb-14 sm:pt-20 sm:pb-16 border-b border-[#E5D7C1]">
+      <section className="bg-[#F5F5F7] pt-14 pb-14 sm:pt-20 sm:pb-16 border-b border-[#00000029]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
-                Case Studies &amp; Engineering Guides
-              </p>
-              <span aria-hidden="true" className="h-px w-10 bg-[#D6BC9C]" />
-            </div>
+            <p className="text-[14px] font-semibold tracking-[-0.016em] text-[#00224D]">
+              Case Studies &amp; Engineering Guides
+            </p>
 
-            <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.4vw,3.75rem)] font-semibold leading-[1.08] text-[#15120F] text-balance">
+            <h1 className="mt-3 font-display text-[32px] sm:text-[48px] lg:text-[56px] font-semibold leading-[1.13] lg:leading-[1.07] tracking-[0.002em] lg:tracking-[-0.005em] text-[#1D1D1F] text-balance">
               Documented software outcomes &amp; technical{' '}
-              <span className="text-[#A86A3A]">playbooks.</span>
+              <span className="text-[#0071E3]">playbooks.</span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#52483E]">
+            <p className="mt-5 font-display text-[18px] sm:text-[21px] font-normal leading-[1.28] tracking-[0.011em] text-[#313131]">
               Real architectural breakdowns from our Noida engineering studio—covering
               restaurant management software in India, high-speed custom e-commerce, gym
               member retention systems, and mobile Core Web Vitals.
@@ -83,7 +87,7 @@ export default function InsightsIndexPage() {
       </section>
 
       {/* Articles & Case Studies Grid */}
-      <section className="bg-[#FAF3E6] py-14 sm:py-20">
+      <section className="bg-[#F5F5F7] py-14 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {CASE_STUDIES.map((study) => {
@@ -92,11 +96,11 @@ export default function InsightsIndexPage() {
               return (
                 <article
                   key={study.slug}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#DFCEB5] bg-[#FFFDF8] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C98A55] hover:shadow-[0_22px_50px_-28px_rgba(22,19,16,0.28)]"
+                  className="group flex h-full flex-col overflow-hidden rounded-3xl border border-[#00000029] bg-[#FFFFFF] transition-colors duration-200 hover:border-[#0071E3]"
                 >
                   <Link
                     href={`/insights/${study.slug}`}
-                    className="relative aspect-[16/9] w-full overflow-hidden bg-[#1A1714] block"
+                    className="relative aspect-[16/9] w-full overflow-hidden bg-[#000000] block"
                   >
                     <Image
                       src={imageSrc}
@@ -104,17 +108,17 @@ export default function InsightsIndexPage() {
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       referrerPolicy="no-referrer"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-[1.03]"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12100E]/60 via-transparent to-transparent"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent"
                     />
-                    <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-2 text-xs text-[#FAF3E6]">
-                      <span className="font-semibold tracking-[0.06em] text-[#F0C79E]">
+                    <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between gap-2 text-[12px] text-[#FFFFFF]">
+                      <span className="font-semibold text-[#66B2FF]">
                         {study.type} · {study.category}
                       </span>
-                      <span className="font-serif text-lg font-semibold tabular-nums text-[#FAF3E6]">
+                      <span className="font-display text-[18px] font-semibold tabular-nums text-[#FFFFFF]">
                         {study.impactMetric}
                       </span>
                     </div>
@@ -122,46 +126,46 @@ export default function InsightsIndexPage() {
 
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                     <div>
-                      <div className="flex flex-wrap items-center gap-4 text-xs text-[#6B5F52]">
+                      <div className="flex flex-wrap items-center gap-4 text-[12px] text-[#444445]">
                         <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-[#A86A3A]" aria-hidden="true" />
+                          <Calendar className="h-3.5 w-3.5 text-[#00224D]" aria-hidden="true" />
                           <span>{study.publishedAt}</span>
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-[#A86A3A]" aria-hidden="true" />
+                          <Clock className="h-3.5 w-3.5 text-[#00224D]" aria-hidden="true" />
                           <span>{study.readTime}</span>
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <BookOpen className="h-3.5 w-3.5 text-[#A86A3A]" aria-hidden="true" />
+                          <BookOpen className="h-3.5 w-3.5 text-[#00224D]" aria-hidden="true" />
                           <span>{study.authorName}</span>
                         </span>
                       </div>
 
-                      <h2 className="mt-3 font-serif text-2xl font-semibold leading-snug text-[#171411]">
+                      <h2 className="mt-3 font-display text-[24px] sm:text-[28px] font-normal leading-[1.14] tracking-[0.007em] text-[#1D1D1F]">
                         <Link
                           href={`/insights/${study.slug}`}
-                          className="transition-colors hover:text-[#A86A3A]"
+                          className="transition-colors duration-200 hover:text-[#0066CC]"
                         >
                           {study.title}
                         </Link>
                       </h2>
 
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#574D42]">
+                      <p className="mt-2.5 text-[15px] leading-[1.47] text-[#313131]">
                         {study.excerpt}
                       </p>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#EFE3D0] flex items-center justify-between gap-3">
-                      <span className="text-xs font-medium text-[#6B5F52]">
+                    <div className="mt-6 pt-4 border-t border-[#00000029] flex items-center justify-between gap-3">
+                      <span className="text-[12px] font-medium text-[#444445]">
                         {study.clientIndustry}
                       </span>
                       <Link
                         href={`/insights/${study.slug}`}
-                        className="group/link inline-flex items-center gap-1.5 text-sm font-semibold text-[#171411] whitespace-nowrap transition-colors hover:text-[#A86A3A]"
+                        className="group/link inline-flex items-center gap-1.5 text-[14px] font-semibold tracking-[-0.016em] text-[#0066CC] whitespace-nowrap transition-colors duration-200 hover:text-[#0076DF]"
                       >
                         <span>Read {study.type}</span>
                         <ArrowRight
-                          className="h-4 w-4 text-[#A86A3A] transition-transform duration-200 group-hover/link:translate-x-1"
+                          className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5"
                           aria-hidden="true"
                         />
                       </Link>

@@ -10,9 +10,9 @@ export function WhatsAppFloat() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Can we connect? Message Tatvium on WhatsApp to know more"
-      className="fixed bottom-4 right-4 z-30 inline-flex h-11 sm:h-auto items-center justify-center gap-2 rounded-xl bg-[#12100E]/95 px-3 sm:px-3.5 sm:py-2.5 text-xs font-medium text-[#FAF3E6] border border-[#C98A55]/45 shadow-lg backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C98A55] hover:bg-[#1E1915] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55]"
+      className="fixed bottom-4 right-4 z-30 inline-flex h-[44px] items-center justify-center gap-2 rounded-full bg-[#0071E3] px-4 text-[14px] font-medium tracking-[-0.016em] text-[#FFFFFF] border border-[#0066CC]/30 transition-colors duration-200 hover:bg-[#0076DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F5F7]"
     >
-      <MessageCircle className="h-4 w-4 text-[#C98A55] shrink-0" aria-hidden="true" />
+      <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="hidden md:inline whitespace-nowrap">Can we connect? Know more</span>
     </a>
   );

@@ -32,22 +32,19 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
   return (
     <>
       {/* Hero */}
-      <section className="bg-[#FAF3E6] pt-14 pb-12 sm:pt-20 sm:pb-14 border-b border-[#E5D7C1]">
+      <section className="bg-[#F5F5F7] pt-14 pb-12 sm:pt-20 sm:pb-14 border-b border-[#00000029]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
-                Connect With Tatvium
-              </p>
-              <span aria-hidden="true" className="h-px w-10 bg-[#D6BC9C]" />
-            </div>
+            <p className="text-[14px] font-semibold tracking-[-0.016em] text-[#00224D]">
+              Connect With Tatvium
+            </p>
 
-            <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.4vw,3.75rem)] font-semibold leading-[1.08] text-[#15120F] text-balance">
+            <h1 className="mt-3 font-display text-[32px] sm:text-[48px] lg:text-[56px] font-semibold leading-[1.13] lg:leading-[1.07] tracking-[0.002em] lg:tracking-[-0.005em] text-[#1D1D1F] text-balance">
               Can we connect so you can know{' '}
-              <span className="text-[#A86A3A]">more?</span>
+              <span className="text-[#0071E3]">more?</span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#52483E]">
+            <p className="mt-5 font-display text-[18px] sm:text-[21px] font-normal leading-[1.28] tracking-[0.011em] text-[#313131]">
               Skip tedious contact forms. Tap through our interactive Solution Blueprint below
               to see your estimated launch window immediately—then share it straight to our
               WhatsApp in a single tap.
@@ -57,26 +54,26 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       </section>
 
       {/* Zero-Form Interactive Solution Blueprint */}
-      <section className="bg-[#FAF3E6] py-14 sm:py-20">
+      <section className="bg-[#F5F5F7] py-14 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <InteractiveConcierge initialSlug={initialSlug} compactHeader />
 
           {/* Direct Channels Strip */}
-          <div className="mt-14 pt-12 border-t border-[#E4D5BE] grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="mt-14 pt-12 border-t border-[#00000029] grid grid-cols-1 md:grid-cols-3 gap-6">
             <a
               href={directConnectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl bg-[#12100E] text-[#FAF3E6] p-6 border border-[#2C241D] transition-all hover:-translate-y-0.5 hover:border-[#C98A55]"
+              className="group rounded-3xl bg-[#000000] text-[#FFFFFF] p-6 sm:p-7 border border-white/15 transition-colors duration-200 hover:border-[#0071E3]"
             >
-              <MessageCircle className="h-5 w-5 text-[#C98A55]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-2xl font-semibold">
+              <MessageCircle className="h-5 w-5 text-[#0071E3]" aria-hidden="true" />
+              <h2 className="mt-4 font-display text-[24px] font-semibold">
                 Direct WhatsApp Chat
               </h2>
-              <p className="mt-1.5 text-sm text-[#B5A99A]">
+              <p className="mt-1.5 text-[14px] text-[#D2D2D7] leading-[1.47]">
                 Can we connect right now to discuss your idea or walk through a product?
               </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#C98A55] group-hover:text-[#F0C79E]">
+              <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#66B2FF] group-hover:text-[#FFFFFF] transition-colors duration-200">
                 <span>Open WhatsApp ({BRAND_INFO.phoneDisplay})</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
@@ -84,50 +81,53 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
             <a
               href={`tel:+91${BRAND_INFO.phoneRaw}`}
-              className="group rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] p-6 transition-all hover:-translate-y-0.5 hover:border-[#C98A55]"
+              className="group rounded-3xl border border-[#00000029] bg-[#FFFFFF] p-6 sm:p-7 transition-colors duration-200 hover:border-[#0071E3]"
             >
-              <Phone className="h-5 w-5 text-[#A86A3A]" aria-hidden="true" />
-              <h2 className="mt-4 font-serif text-2xl font-semibold text-[#171411]">
+              <Phone className="h-5 w-5 text-[#00224D]" aria-hidden="true" />
+              <h2 className="mt-4 font-display text-[24px] font-semibold text-[#1D1D1F]">
                 Speak Directly
               </h2>
-              <p className="mt-1.5 text-sm text-[#574D42]">
+              <p className="mt-1.5 text-[14px] text-[#313131] leading-[1.47]">
                 Prefer a quick phone conversation before deciding? Reach us directly.
               </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#A86A3A] tabular-nums">
+              <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#0066CC] tabular-nums group-hover:text-[#0076DF] transition-colors duration-200">
                 <span>Call {BRAND_INFO.phoneDisplay}</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </a>
 
-            <div className="rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] p-6 space-y-3">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
+            <div className="rounded-3xl border border-[#00000029] bg-[#FFFFFF] p-6 sm:p-7 space-y-3">
+              <p className="text-[14px] font-semibold tracking-[-0.016em] text-[#00224D]">
                 Official Channels
               </p>
-              <div className="space-y-2.5 text-sm">
+              <div className="space-y-2.5 text-[14px]">
                 <a
                   href={BRAND_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between text-[#171411] hover:text-[#A86A3A] transition-colors"
+                  className="flex items-center justify-between text-[#1D1D1F] hover:text-[#0066CC] transition-colors duration-200"
                 >
                   <span className="inline-flex items-center gap-2 font-medium">
-                    <Instagram className="h-4 w-4 text-[#A86A3A]" aria-hidden="true" />
+                    <Instagram className="h-4 w-4 text-[#00224D]" aria-hidden="true" />
                     <span>Instagram · {BRAND_INFO.instagramHandle}</span>
                   </span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#8A7D6F]" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-[#444445]" aria-hidden="true" />
                 </a>
                 <a
                   href={`mailto:${BRAND_INFO.email}`}
-                  className="flex items-center justify-between text-[#171411] hover:text-[#A86A3A] transition-colors"
+                  className="flex items-center justify-between text-[#1D1D1F] hover:text-[#0066CC] transition-colors duration-200"
                 >
                   <span className="inline-flex items-center gap-2 font-medium">
-                    <Mail className="h-4 w-4 text-[#A86A3A]" aria-hidden="true" />
+                    <Mail className="h-4 w-4 text-[#00224D]" aria-hidden="true" />
                     <span>{BRAND_INFO.email}</span>
                   </span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#8A7D6F]" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-[#444445]" aria-hidden="true" />
                 </a>
-                <p className="inline-flex items-start gap-2 text-xs text-[#6B5F52] pt-1">
-                  <MapPin className="h-3.5 w-3.5 text-[#A86A3A] shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="inline-flex items-start gap-2 text-[12px] text-[#444445] pt-1">
+                  <MapPin
+                    className="h-3.5 w-3.5 text-[#00224D] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <span>
                     {BRAND_INFO.streetAddress}, {BRAND_INFO.city}, {BRAND_INFO.region}{' '}
                     {BRAND_INFO.postalCode}, {BRAND_INFO.countryName}
@@ -145,20 +145,20 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         heading="Questions about connecting with Tatvium."
         subcopy="How our interactive blueprint works, typical response speed, and what happens on our first call."
         faqs={CONTACT_FAQS}
-        variant="ivory"
+        variant="white"
       />
 
-      {/* Newsletter Lead Capture Strip */}
-      <section className="bg-[#12100E] text-[#FAF3E6] py-14 border-t border-[#26201A]">
+      {/* Newsletter Lead Capture Strip -> Flows seamlessly into #000000 Liquid Footer */}
+      <section className="bg-[#000000] text-[#FFFFFF] py-14 border-t border-white/15">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold tracking-[0.14em] text-[#C98A55]">
+            <p className="text-[14px] font-semibold tracking-[-0.016em] text-[#66B2FF]">
               Newsletter
             </p>
-            <h2 className="mt-2 font-serif text-2xl sm:text-3xl font-semibold">
+            <h2 className="mt-2 font-display text-[28px] sm:text-[34px] font-semibold leading-[1.18]">
               Stay connected with Tatvium updates.
             </h2>
-            <p className="mt-2 text-sm text-[#B5A99A]">
+            <p className="mt-2 text-[15px] text-[#D2D2D7]">
               Subscribe to receive product launches, software guides, and digital strategy
               notes directly in your inbox.
             </p>

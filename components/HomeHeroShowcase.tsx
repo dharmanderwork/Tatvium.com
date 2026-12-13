@@ -58,7 +58,7 @@ const COMMAND_WORLDS: readonly CommandWorld[] = [
     ctaLabel: 'Custom Software Services',
     imageSrc: MEDIA_ASSETS.heroArchitecture,
     imageAlt:
-      'Modern architectural concrete and bronze glass headquarters representing Tatvium software engineering',
+      'Modern architectural headquarters representing Tatvium custom software engineering',
     icon: 'software',
     modules: [
       {
@@ -193,32 +193,25 @@ const HERO_WORDS_PRIMARY = [
 export function HomeHeroShowcase() {
   const [worldIndex, setWorldIndex] = useState(0);
   const [moduleIndex, setModuleIndex] = useState(0);
-  const [heroHovered, setHeroHovered] = useState(false);
   const [deckHovered, setDeckHovered] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  // Canvas ambient copper spotlight following pointer
-  const bgMouseX = useMotionValue(50);
-  const bgMouseY = useMotionValue(28);
-  const canvasGlow = useMotionTemplate`radial-gradient(680px circle at ${bgMouseX}% ${bgMouseY}%, rgba(201, 138, 85, 0.14), transparent 65%)`;
-
-  // 3D Command Deck interactive pointer tilt + scroll-driven perspective settle
   const deckTiltX = useMotionValue(0);
   const deckTiltY = useMotionValue(0);
   const sheenX = useMotionValue(50);
   const sheenY = useMotionValue(30);
 
-  const smoothTiltX = useSpring(deckTiltX, { stiffness: 170, damping: 24 });
-  const smoothTiltY = useSpring(deckTiltY, { stiffness: 170, damping: 24 });
-  const deckSheen = useMotionTemplate`radial-gradient(520px circle at ${sheenX}% ${sheenY}%, rgba(224, 169, 116, 0.18), transparent 64%)`;
+  const smoothTiltX = useSpring(deckTiltX, { stiffness: 200, damping: 26 });
+  const smoothTiltY = useSpring(deckTiltY, { stiffness: 200, damping: 26 });
+  const deckSheen = useMotionTemplate`radial-gradient(500px circle at ${sheenX}% ${sheenY}%, rgba(0, 113, 227, 0.06), transparent 64%)`;
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const scrollTiltX = useTransform(scrollYProgress, [0, 0.45], [3.5, 0]);
+  const scrollTiltX = useTransform(scrollYProgress, [0, 0.45], [2.5, 0]);
 
   const activeWorld = COMMAND_WORLDS[worldIndex];
   const activeModule = activeWorld.modules[moduleIndex] ?? activeWorld.modules[0];
@@ -228,20 +221,13 @@ export function HomeHeroShowcase() {
     setModuleIndex(0);
   }
 
-  function handleHeroPointerMove(event: PointerEvent<HTMLElement>) {
-    if (prefersReducedMotion || event.pointerType !== 'mouse') return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    bgMouseX.set(((event.clientX - rect.left) / rect.width) * 100);
-    bgMouseY.set(((event.clientY - rect.top) / rect.height) * 100);
-  }
-
   function handleDeckPointerMove(event: PointerEvent<HTMLDivElement>) {
     if (prefersReducedMotion || event.pointerType !== 'mouse') return;
     const rect = event.currentTarget.getBoundingClientRect();
     const px = (event.clientX - rect.left) / rect.width;
     const py = (event.clientY - rect.top) / rect.height;
-    deckTiltX.set((0.5 - py) * 5);
-    deckTiltY.set((px - 0.5) * 5);
+    deckTiltX.set((0.5 - py) * 3.5);
+    deckTiltY.set((px - 0.5) * 3.5);
     sheenX.set(px * 100);
     sheenY.set(py * 100);
   }
@@ -255,79 +241,42 @@ export function HomeHeroShowcase() {
   return (
     <section
       ref={sectionRef}
-      onPointerMove={handleHeroPointerMove}
-      onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') setHeroHovered(true);
-      }}
-      onPointerLeave={() => setHeroHovered(false)}
-      className="relative overflow-hidden bg-[#0D0B09] text-[#FAF3E6] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
+      className="relative overflow-hidden bg-[#F5F5F7] text-[#1D1D1F] pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
     >
-      {/* Architectural coordinate grid backdrop (subtle, engineered, GPU-composited) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.22]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(201,138,85,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(201,138,85,0.16) 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-          maskImage:
-            'radial-gradient(ellipse 85% 65% at 50% 18%, black 30%, transparent 100%)',
-          WebkitMaskImage:
-            'radial-gradient(ellipse 85% 65% at 50% 18%, black 30%, transparent 100%)',
-        }}
-      />
-
-      {/* Ambient top copper horizon illumination */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-24 mx-auto h-[360px] max-w-[920px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,138,85,0.22),transparent_70%)] blur-2xl"
-      />
-
-      {/* Interactive Three.js 3D Architectural Core & Burnished Copper Orbital Sculpture */}
+      {/* Interactive Three.js 3D Architectural Core on Apple Snow Canvas */}
       <HeroThreeCanvas activeWorldIndex={worldIndex} />
 
-      {/* Subtle readability scrim behind centered headline (no backdrop-blur over WebGL) */}
+      {/* Clean radial Snow readability scrim behind centered headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_62%_42%_at_50%_22%,rgba(13,11,9,0.52),transparent_78%)]"
-      />
-
-      {/* Pointer-following subtle copper light field (mouse only) */}
-      <motion.div
-        aria-hidden="true"
-        style={{ background: canvasGlow }}
-        animate={{ opacity: heroHovered && !prefersReducedMotion ? 1 : 0 }}
-        transition={{ duration: 0.35 }}
-        className="pointer-events-none absolute inset-0 z-[3]"
+        className="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_66%_44%_at_50%_20%,rgba(245,245,247,0.84),transparent_78%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8">
-        {/* Centered Flagship Statement — Breaks away from traditional left/right split */}
+        {/* Centered Apple Flagship Headline Statement */}
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center justify-center gap-3.5"
+            transition={{ duration: 0.28, ease: [0.4, 0, 0.6, 1] }}
+            className="inline-flex items-center justify-center gap-3"
           >
-            <span aria-hidden="true" className="hidden sm:block h-px w-12 bg-[#6E4B2E]" />
-            <p className="text-[11px] sm:text-xs font-semibold tracking-[0.12em] sm:tracking-[0.18em] text-[#D89B67] whitespace-nowrap">
+            <p className="text-[14px] font-semibold leading-[1.29] tracking-[-0.016em] text-[#00224D] whitespace-nowrap">
               Tatvium · The Core Element of Future Tech
             </p>
-            <span aria-hidden="true" className="hidden sm:block h-px w-12 bg-[#6E4B2E]" />
           </motion.div>
 
-          <h1 className="mt-6 font-serif text-[clamp(2.55rem,5.5vw,5rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-[#FAF3E6] text-balance">
+          <h1 className="mt-4 font-display text-[32px] sm:text-[48px] lg:text-[56px] font-semibold leading-[1.13] lg:leading-[1.07] tracking-[0.002em] lg:tracking-[-0.005em] text-[#1D1D1F] text-balance">
             {HERO_WORDS_PRIMARY.map((word, idx) => (
               <Fragment key={`${word}-${idx}`}>
-                <span className="inline-block overflow-hidden align-bottom pb-[0.15em] -mb-[0.15em] pt-[0.04em] -mt-[0.04em]">
+                <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
                   <motion.span
-                    initial={prefersReducedMotion ? false : { y: '105%', opacity: 0 }}
+                    initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
                     animate={{ y: '0%', opacity: 1 }}
                     transition={{
-                      duration: 0.55,
-                      delay: 0.04 + idx * 0.04,
-                      ease: [0.16, 1, 0.3, 1],
+                      duration: 0.3,
+                      delay: 0.02 + idx * 0.025,
+                      ease: [0.4, 0, 0.6, 1],
                     }}
                     className="inline-block"
                   >
@@ -336,34 +285,27 @@ export function HomeHeroShowcase() {
                 </span>{' '}
               </Fragment>
             ))}
-            <span className="relative inline-block overflow-hidden align-bottom pb-[0.15em] -mb-[0.15em] pt-[0.04em] -mt-[0.04em]">
+            <span className="inline-block overflow-hidden align-bottom pb-[0.12em] -mb-[0.12em]">
               <motion.span
-                initial={prefersReducedMotion ? false : { y: '105%', opacity: 0 }}
+                initial={prefersReducedMotion ? false : { y: '100%', opacity: 0 }}
                 animate={{ y: '0%', opacity: 1 }}
                 transition={{
-                  duration: 0.6,
-                  delay: 0.34,
-                  ease: [0.16, 1, 0.3, 1],
+                  duration: 0.3,
+                  delay: 0.22,
+                  ease: [0.4, 0, 0.6, 1],
                 }}
-                className="inline-block bg-gradient-to-r from-[#E6B88A] via-[#C98A55] to-[#F4D6B4] bg-clip-text text-transparent"
+                className="inline-block text-[#0071E3]"
               >
                 vision.
               </motion.span>
-              <motion.span
-                aria-hidden="true"
-                initial={prefersReducedMotion ? false : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 right-0 bottom-[0.12em] h-[2px] origin-left bg-gradient-to-r from-[#A86A3A] via-[#E6B88A] to-[#A86A3A]"
-              />
             </span>
           </h1>
 
           <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="mx-auto mt-6 max-w-2xl text-sm sm:text-base lg:text-lg leading-relaxed text-[#C2B6A7]"
+            transition={{ duration: 0.3, delay: 0.16, ease: [0.4, 0, 0.6, 1] }}
+            className="mx-auto mt-5 max-w-2xl font-display text-[17px] sm:text-[21px] font-normal leading-[1.32] sm:leading-[1.24] tracking-[0.011em] text-[#313131]"
           >
             Bespoke software development, mobile apps, custom UI/UX design, and turnkey
             Restaurant, E-Commerce, and Gym platforms—engineered for speed, search visibility,
@@ -371,34 +313,34 @@ export function HomeHeroShowcase() {
           </motion.p>
 
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.34, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
+            transition={{ duration: 0.3, delay: 0.22, ease: [0.4, 0, 0.6, 1] }}
+            className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5"
           >
             <MagneticCta
               href="#solution-blueprint"
-              variant="copper"
-              className="w-full sm:w-auto px-7"
+              variant="primary"
+              className="w-full sm:w-auto"
             >
               Build Your Blueprint
             </MagneticCta>
 
             <Link
               href="/products"
-              className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-[#3E3328] bg-[#171411]/85 px-6 py-3 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-all duration-200 hover:border-[#C98A55]/75 hover:bg-[#1E1A16] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55]"
+              className="inline-flex h-[44px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#0066CC] bg-transparent px-[21px] py-[11px] text-[17px] leading-[1.47] tracking-[-0.022em] font-normal text-[#0066CC] whitespace-nowrap transition-colors duration-200 hover:bg-[#0076DF] hover:border-[#0076DF] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
             >
               <span>Explore Our Products</span>
-              <ArrowUpRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </motion.div>
         </div>
 
-        {/* Interactive 3D Floating Software Command Deck */}
+        {/* Flat Tonal White Interactive Software Command Deck (Zero Shadows) */}
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.32, delay: 0.26, ease: [0.4, 0, 0.6, 1] }}
           className="mt-12 sm:mt-14 lg:mt-16 mx-auto max-w-[1160px]"
           style={{ perspective: 1400 }}
         >
@@ -417,25 +359,19 @@ export function HomeHeroShowcase() {
                     transformStyle: 'preserve-3d',
                   }
             }
-            className="relative overflow-hidden rounded-2xl border border-[#322920] bg-[#14110E]/95 shadow-[0_40px_110px_-34px_rgba(0,0,0,0.9),0_0_0_1px_rgba(201,138,85,0.12)] will-change-transform"
+            className="relative overflow-hidden rounded-3xl border border-[#00000029] bg-[#FFFFFF] will-change-transform"
           >
-            {/* Subtle top luminous copper hairline edge */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[#D89B67]/80 to-transparent"
-            />
-
-            {/* Pointer-reactive specular copper sheen across the deck */}
+            {/* Subtle blue specular cursor highlight */}
             <motion.div
               aria-hidden="true"
               style={{ background: deckSheen }}
               animate={{ opacity: deckHovered && !prefersReducedMotion ? 1 : 0 }}
-              transition={{ duration: 0.25 }}
+              transition={{ duration: 0.25, ease: [0.4, 0, 0.6, 1] }}
               className="pointer-events-none absolute inset-0 z-20"
             />
 
-            {/* Deck Top Navigation Bar: Switch between Tatvium's 4 Flagship Software Worlds */}
-            <div className="relative z-10 border-b border-[#26201A] bg-[#110E0C] px-3 py-3 sm:px-5 sm:py-3.5">
+            {/* Deck Top Navigation Bar: Pill-Shaped Segmented Control */}
+            <div className="relative z-10 border-b border-[#00000029] bg-[#F5F5F7] px-3 py-3 sm:px-5 sm:py-3.5">
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
                 <div
                   role="tablist"
@@ -453,23 +389,23 @@ export function HomeHeroShowcase() {
                         role="tab"
                         aria-selected={isSelected}
                         onClick={() => handleSelectWorld(idx)}
-                        className={`relative flex min-h-[44px] items-center justify-center sm:justify-start gap-2 rounded-lg px-3.5 py-2 text-xs sm:text-[13px] font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] ${
+                        className={`relative flex h-[44px] items-center justify-center sm:justify-start gap-2 rounded-full px-4 text-[14px] font-semibold tracking-[-0.016em] whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                           isSelected
-                            ? 'text-[#12100E]'
-                            : 'text-[#B5A99A] hover:text-[#FAF3E6]'
+                            ? 'text-[#FFFFFF]'
+                            : 'text-[#313131] hover:text-[#1D1D1F]'
                         }`}
                       >
                         {isSelected && (
                           <motion.span
                             layoutId="hero-command-deck-tab"
-                            transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                            transition={{ duration: 0.25, ease: [0.4, 0, 0.6, 1] }}
                             aria-hidden="true"
-                            className="absolute inset-0 rounded-lg bg-[#C98A55]"
+                            className="absolute inset-0 rounded-full bg-[#0071E3]"
                           />
                         )}
                         <Icon
-                          className={`relative z-10 h-3.5 w-3.5 shrink-0 ${
-                            isSelected ? 'text-[#12100E]' : 'text-[#C98A55]'
+                          className={`relative z-10 h-4 w-4 shrink-0 ${
+                            isSelected ? 'text-[#FFFFFF]' : 'text-[#00224D]'
                           }`}
                           strokeWidth={1.8}
                           aria-hidden="true"
@@ -480,24 +416,24 @@ export function HomeHeroShowcase() {
                   })}
                 </div>
 
-                <div className="hidden lg:flex items-center gap-2 pl-4 border-l border-[#26201A] text-xs text-[#9E9183] whitespace-nowrap">
-                  <Layers className="h-3.5 w-3.5 text-[#C98A55]" aria-hidden="true" />
+                <div className="hidden lg:flex items-center gap-2 pl-4 border-l border-[#00000029] text-[12px] leading-[1.33] tracking-[-0.01em] text-[#444445] whitespace-nowrap">
+                  <Layers className="h-3.5 w-3.5 text-[#00224D]" aria-hidden="true" />
                   <span>tatvium.com · Live Product Preview</span>
                 </div>
               </div>
             </div>
 
-            {/* Deck Interior: Full-Resolution Showcase + Interactive Module Inspector */}
+            {/* Deck Interior: Visual Stage + Flat Interactive Module Inspector */}
             <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
               {/* Left 7 Cols: Framed Visual Stage */}
-              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[400px] overflow-hidden bg-[#181411] border-b lg:border-b-0 lg:border-r border-[#26201A]">
+              <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[400px] overflow-hidden bg-[#000000] border-b lg:border-b-0 lg:border-r border-[#00000029]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeWorld.id}
-                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.035 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.02 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.99 }}
-                    transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                    transition={{ duration: 0.28, ease: [0.4, 0, 0.6, 1] }}
                     className="absolute inset-0"
                   >
                     <Image
@@ -506,7 +442,6 @@ export function HomeHeroShowcase() {
                       fill
                       priority={activeWorld.id === 'software'}
                       fetchPriority={activeWorld.id === 'software' ? 'high' : 'auto'}
-                      quality={80}
                       sizes="(max-width: 640px) 92vw, (max-width: 1024px) 88vw, 660px"
                       referrerPolicy="no-referrer"
                       className="object-cover"
@@ -516,28 +451,26 @@ export function HomeHeroShowcase() {
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12100E]/85 via-[#12100E]/15 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-[#000000]/15 to-transparent"
                 />
 
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-semibold tracking-[0.14em] text-[#E0A974]">
-                      {activeWorld.index} · {activeWorld.domain}
-                    </p>
-                    <p className="mt-1 font-serif text-xl sm:text-2xl font-semibold text-[#FAF3E6] leading-snug">
-                      {activeWorld.title}
-                    </p>
-                  </div>
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+                  <p className="text-[12px] font-semibold tracking-[0.04em] uppercase text-[#66B2FF]">
+                    {activeWorld.index} · {activeWorld.domain}
+                  </p>
+                  <p className="mt-1 font-display text-[24px] sm:text-[28px] font-normal leading-[1.14] tracking-[0.007em] text-[#FFFFFF]">
+                    {activeWorld.title}
+                  </p>
                 </div>
               </div>
 
               {/* Right 5 Cols: Interactive Module Architecture Inspector */}
-              <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-7 bg-[#15120F]">
+              <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-7 bg-[#FFFFFF]">
                 <div>
-                  <p className="text-xs font-semibold tracking-[0.12em] text-[#C98A55]">
+                  <p className="text-[14px] font-semibold leading-[1.29] tracking-[-0.016em] text-[#00224D]">
                     Interactive Module Explorer
                   </p>
-                  <p className="mt-1.5 text-xs text-[#9E9183]">
+                  <p className="mt-1 text-[12px] leading-[1.33] tracking-[-0.01em] text-[#444445]">
                     Tap any capability below to inspect how Tatvium engineers it.
                   </p>
 
@@ -550,19 +483,19 @@ export function HomeHeroShowcase() {
                           type="button"
                           aria-pressed={isCurrent}
                           onClick={() => setModuleIndex(idx)}
-                          className={`w-full text-left rounded-xl border px-4 py-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] ${
+                          className={`w-full text-left rounded-2xl border px-4 py-3 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                             isCurrent
-                              ? 'border-[#C98A55]/70 bg-[#1F1A15] text-[#FAF3E6]'
-                              : 'border-[#26201A] bg-[#181411] text-[#B8AC9D] hover:border-[#4A3B2D] hover:text-[#FAF3E6]'
+                              ? 'border-[#0071E3] bg-[#F5F5F7] text-[#1D1D1F]'
+                              : 'border-[#00000029] bg-[#FFFFFF] text-[#313131] hover:bg-[#F5F5F7] hover:text-[#1D1D1F]'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs sm:text-sm font-medium leading-snug">
+                            <span className="text-[14px] font-semibold tracking-[-0.016em] leading-snug">
                               {mod.label}
                             </span>
                             <Check
-                              className={`h-4 w-4 shrink-0 transition-opacity ${
-                                isCurrent ? 'text-[#C98A55] opacity-100' : 'opacity-25'
+                              className={`h-4 w-4 shrink-0 transition-opacity duration-200 ${
+                                isCurrent ? 'text-[#0071E3] opacity-100' : 'opacity-25 text-[#444445]'
                               }`}
                               aria-hidden="true"
                             />
@@ -573,15 +506,15 @@ export function HomeHeroShowcase() {
                   </div>
 
                   {/* Active module explanation */}
-                  <div className="mt-4 pt-4 border-t border-[#26201A] min-h-[68px]">
+                  <div className="mt-4 pt-4 border-t border-[#00000029] min-h-[68px]">
                     <AnimatePresence mode="wait">
                       <motion.p
                         key={`${activeWorld.id}-${moduleIndex}`}
-                        initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
+                        initial={prefersReducedMotion ? false : { opacity: 0, y: 4 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="text-xs sm:text-sm leading-relaxed text-[#D4C9BA]"
+                        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+                        transition={{ duration: 0.2, ease: [0.4, 0, 0.6, 1] }}
+                        className="text-[14px] leading-[1.45] text-[#313131]"
                       >
                         {activeModule.detail}
                       </motion.p>
@@ -589,12 +522,14 @@ export function HomeHeroShowcase() {
                   </div>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-[#26201A] flex flex-wrap items-center justify-between gap-3">
-                  <p className="text-xs text-[#9E9183]">{activeWorld.cadence}</p>
+                <div className="mt-5 pt-4 border-t border-[#00000029] flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-[12px] leading-[1.33] tracking-[-0.01em] text-[#444445]">
+                    {activeWorld.cadence}
+                  </p>
 
                   <Link
                     href={activeWorld.href}
-                    className="group inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#C98A55]/60 bg-[#1C1713] px-4 py-2 text-xs font-semibold text-[#F4D6B4] whitespace-nowrap transition-all duration-200 hover:bg-[#C98A55] hover:text-[#12100E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55]"
+                    className="group inline-flex h-[40px] items-center gap-1.5 rounded-full border border-[#0066CC] bg-transparent px-4 text-[14px] font-semibold tracking-[-0.016em] text-[#0066CC] whitespace-nowrap transition-colors duration-200 hover:bg-[#0076DF] hover:border-[#0076DF] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
                   >
                     <span>{activeWorld.ctaLabel}</span>
                     <ArrowUpRight

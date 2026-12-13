@@ -49,18 +49,18 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#FAF3E6]/95 backdrop-blur-md border-b border-[#E6D9C5]">
-      <div className="mx-auto flex h-[68px] md:h-[76px] max-w-[1280px] items-center justify-between gap-8 px-5 sm:px-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+    <header className="sticky top-0 z-40 w-full bg-[#F5F5F7] border-b border-[#00000029]">
+      <div className="mx-auto flex h-[64px] md:h-[68px] max-w-[1280px] items-center justify-between gap-8 px-5 sm:px-8">
+        {/* Zone 1: Brand Lockup */}
         <Link
           href="/"
           aria-label="Tatvium Home"
-          className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A] rounded-sm"
+          className="whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-full"
         >
           <BrandLogo variant="light" size="md" />
         </Link>
 
-        {/* Zone 2: 5 concise single-line links with dropdowns on Services & Products */}
+        {/* Zone 2: Primary Single-Line Navigation with Flat Tonal Dropdowns */}
         <nav
           ref={navRef}
           aria-label="Primary Navigation"
@@ -80,16 +80,16 @@ export function SiteHeader() {
                   key={link.href}
                   href={link.href}
                   onClick={closeAllDropdowns}
-                  className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A] rounded-sm ${
+                  className={`relative py-1 text-[14px] font-medium tracking-[-0.016em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-sm ${
                     isActive
-                      ? 'text-[#161310]'
-                      : 'text-[#5A5045] hover:text-[#161310]'
+                      ? 'text-[#1D1D1F] font-semibold'
+                      : 'text-[#000000B8] hover:text-[#1D1D1F]'
                   }`}
                 >
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#A86A3A] transition-transform duration-200 origin-left ${
+                    className={`absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#0071E3] transition-transform duration-200 origin-left ${
                       isActive ? 'scale-x-100' : 'scale-x-0'
                     }`}
                   />
@@ -115,16 +115,16 @@ export function SiteHeader() {
                   <Link
                     href={link.href}
                     onClick={closeAllDropdowns}
-                    className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A] rounded-sm ${
+                    className={`relative py-1 text-[14px] font-medium tracking-[-0.016em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] rounded-sm ${
                       isActive
-                        ? 'text-[#161310]'
-                        : 'text-[#5A5045] hover:text-[#161310]'
+                        ? 'text-[#1D1D1F] font-semibold'
+                        : 'text-[#000000B8] hover:text-[#1D1D1F]'
                     }`}
                   >
                     {link.label}
                     <span
                       aria-hidden="true"
-                      className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#A86A3A] transition-transform duration-200 origin-left ${
+                      className={`absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#0071E3] transition-transform duration-200 origin-left ${
                         isActive ? 'scale-x-100' : 'scale-x-0'
                       }`}
                     />
@@ -141,11 +141,11 @@ export function SiteHeader() {
                         setPinnedDropdown(dropdownType);
                       }
                     }}
-                    className="inline-flex h-6 w-6 items-center justify-center rounded text-[#6B5F52] transition-colors hover:text-[#161310] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A]"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#444445] transition-colors duration-200 hover:bg-[#0000000F] hover:text-[#1D1D1F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
                   >
                     <ChevronDown
                       className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                        isDropdownOpen ? 'rotate-180 text-[#A86A3A]' : ''
+                        isDropdownOpen ? 'rotate-180 text-[#0066CC]' : ''
                       }`}
                       aria-hidden="true"
                     />
@@ -156,13 +156,13 @@ export function SiteHeader() {
                   {isDropdownOpen && (
                     <motion.div
                       data-testid={`nav-dropdown-${dropdownType}`}
-                      initial={{ opacity: 0, y: 8 }}
+                      initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute left-1/2 top-full pt-3 -translate-x-1/2 w-[340px] z-50"
+                      exit={{ opacity: 0, y: 4 }}
+                      transition={{ duration: 0.2, ease: [0.4, 0, 0.6, 1] }}
+                      className="absolute left-1/2 top-full pt-3 -translate-x-1/2 w-[348px] z-50"
                     >
-                      <div className="rounded-xl border border-[#DFCEB5] bg-[#FFFDF8] p-2.5 shadow-[0_22px_50px_-20px_rgba(18,16,14,0.28)]">
+                      <div className="rounded-2xl border border-[#00000029] bg-[#FFFFFF] p-2.5">
                         <div className="space-y-0.5">
                           {dropdownType === 'services'
                             ? SERVICES.map((service) => (
@@ -170,18 +170,18 @@ export function SiteHeader() {
                                   key={service.slug}
                                   href={`/services/${service.slug}`}
                                   onClick={closeAllDropdowns}
-                                  className="group flex items-start justify-between gap-3 rounded-lg px-3.5 py-2.5 transition-colors hover:bg-[#FAF3E6]"
+                                  className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-colors duration-200 hover:bg-[#F5F5F7]"
                                 >
                                   <div>
-                                    <p className="text-sm font-semibold text-[#171411] group-hover:text-[#A86A3A] transition-colors">
+                                    <p className="text-[14px] font-semibold tracking-[-0.016em] text-[#1D1D1F] group-hover:text-[#0066CC] transition-colors duration-200">
                                       {service.title}
                                     </p>
-                                    <p className="mt-0.5 text-xs text-[#6B5F52] line-clamp-1">
+                                    <p className="mt-0.5 text-[12px] leading-[1.33] tracking-[-0.01em] text-[#444445] line-clamp-1">
                                       {service.shortDesc}
                                     </p>
                                   </div>
                                   <ArrowRight
-                                    className="h-3.5 w-3.5 mt-1 shrink-0 text-[#B8A68F] group-hover:text-[#A86A3A] group-hover:translate-x-0.5 transition-all"
+                                    className="h-3.5 w-3.5 mt-1 shrink-0 text-[#444445] group-hover:text-[#0066CC] group-hover:translate-x-0.5 transition-all duration-200"
                                     aria-hidden="true"
                                   />
                                 </Link>
@@ -191,29 +191,29 @@ export function SiteHeader() {
                                   key={product.slug}
                                   href={`/products/${product.slug}`}
                                   onClick={closeAllDropdowns}
-                                  className="group flex items-start justify-between gap-3 rounded-lg px-3.5 py-2.5 transition-colors hover:bg-[#FAF3E6]"
+                                  className="group flex items-start justify-between gap-3 rounded-xl px-3.5 py-2.5 transition-colors duration-200 hover:bg-[#F5F5F7]"
                                 >
                                   <div>
-                                    <p className="text-sm font-semibold text-[#171411] group-hover:text-[#A86A3A] transition-colors">
+                                    <p className="text-[14px] font-semibold tracking-[-0.016em] text-[#1D1D1F] group-hover:text-[#0066CC] transition-colors duration-200">
                                       {product.name}
                                     </p>
-                                    <p className="mt-0.5 text-xs text-[#6B5F52] line-clamp-1">
+                                    <p className="mt-0.5 text-[12px] leading-[1.33] tracking-[-0.01em] text-[#444445] line-clamp-1">
                                       {product.tagline}
                                     </p>
                                   </div>
                                   <ArrowRight
-                                    className="h-3.5 w-3.5 mt-1 shrink-0 text-[#B8A68F] group-hover:text-[#A86A3A] group-hover:translate-x-0.5 transition-all"
+                                    className="h-3.5 w-3.5 mt-1 shrink-0 text-[#444445] group-hover:text-[#0066CC] group-hover:translate-x-0.5 transition-all duration-200"
                                     aria-hidden="true"
                                   />
                                 </Link>
                               ))}
                         </div>
 
-                        <div className="mt-2 pt-2 border-t border-[#EFE3D0]">
+                        <div className="mt-2 pt-2 border-t border-[#00000029]">
                           <Link
                             href={link.href}
                             onClick={closeAllDropdowns}
-                            className="flex items-center justify-between rounded-lg px-3.5 py-2 text-xs font-semibold text-[#A86A3A] transition-colors hover:bg-[#FAF3E6]"
+                            className="flex items-center justify-between rounded-xl px-3.5 py-2 text-[12px] font-semibold text-[#0066CC] transition-colors duration-200 hover:bg-[#F5F5F7]"
                           >
                             <span>
                               {dropdownType === 'services'
@@ -232,14 +232,14 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile Trigger */}
+        {/* Zone 3: Pill Primary CTA + Mobile Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/contact"
-            className="hidden md:inline-flex items-center gap-2 rounded-lg bg-[#12100E] px-5 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap shrink-0 transition-all duration-200 hover:bg-[#2A241E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF3E6]"
+            className="hidden md:inline-flex h-[40px] items-center gap-2 rounded-full bg-[#0071E3] px-[21px] text-[14px] font-medium tracking-[-0.016em] text-[#FFFFFF] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#0076DF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F5F7]"
           >
             <span>Let&apos;s Connect</span>
-            <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
           <button
@@ -248,23 +248,23 @@ export function SiteHeader() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
-            className="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-lg border border-[#DECDB4] text-[#161310] transition-colors hover:bg-[#F2E6D0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A]"
+            className="inline-flex md:hidden h-11 w-11 items-center justify-center rounded-full border border-[#00000029] bg-[#FFFFFF] text-[#1D1D1F] transition-colors duration-200 hover:bg-[#F5F5F7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer with Services & Products Expanders */}
+      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-navigation-drawer"
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-t border-[#E6D9C5] bg-[#FAF3E6] px-5 pb-6 pt-4 shadow-lg max-h-[82vh] overflow-y-auto"
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: [0.4, 0, 0.6, 1] }}
+            className="md:hidden border-t border-[#00000029] bg-[#FFFFFF] px-5 pb-6 pt-4 max-h-[82vh] overflow-y-auto"
           >
             <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => {
@@ -280,15 +280,15 @@ export function SiteHeader() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setOpenPath(null)}
-                      className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                      className={`flex min-h-[44px] items-center justify-between rounded-full px-4 py-2 text-[17px] tracking-[-0.022em] transition-colors duration-200 ${
                         isActive
-                          ? 'bg-[#F0E3CC] text-[#161310]'
-                          : 'text-[#4D4338] hover:bg-[#F3E7D3] hover:text-[#161310]'
+                          ? 'bg-[#F5F5F7] text-[#1D1D1F] font-semibold'
+                          : 'text-[#313131] hover:bg-[#F5F5F7] hover:text-[#1D1D1F]'
                       }`}
                     >
                       <span>{link.label}</span>
                       {isActive && (
-                        <span className="text-xs font-medium text-[#A86A3A]">Current</span>
+                        <span className="text-[12px] font-semibold text-[#0066CC]">Current</span>
                       )}
                     </Link>
                   );
@@ -296,15 +296,15 @@ export function SiteHeader() {
 
                 const expanded = mobileSubmenu === dropdownType;
                 return (
-                  <div key={link.href} className="rounded-md">
+                  <div key={link.href}>
                     <div className="flex items-center justify-between">
                       <Link
                         href={link.href}
                         onClick={() => setOpenPath(null)}
-                        className={`flex-1 min-h-[44px] flex items-center rounded-md px-3 py-2 text-base font-medium transition-colors ${
+                        className={`flex-1 min-h-[44px] flex items-center rounded-full px-4 py-2 text-[17px] tracking-[-0.022em] transition-colors duration-200 ${
                           isActive
-                            ? 'text-[#161310]'
-                            : 'text-[#4D4338] hover:text-[#161310]'
+                            ? 'text-[#1D1D1F] font-semibold'
+                            : 'text-[#313131] hover:text-[#1D1D1F]'
                         }`}
                       >
                         {link.label}
@@ -318,11 +318,11 @@ export function SiteHeader() {
                             prev === dropdownType ? null : dropdownType,
                           )
                         }
-                        className="inline-flex h-11 w-11 items-center justify-center rounded-md text-[#5A5045] hover:bg-[#F0E3CC]"
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#313131] hover:bg-[#F5F5F7]"
                       >
                         <ChevronDown
                           className={`h-4 w-4 transition-transform duration-200 ${
-                            expanded ? 'rotate-180 text-[#A86A3A]' : ''
+                            expanded ? 'rotate-180 text-[#0066CC]' : ''
                           }`}
                           aria-hidden="true"
                         />
@@ -330,14 +330,14 @@ export function SiteHeader() {
                     </div>
 
                     {expanded && (
-                      <div className="ml-3 pl-3 border-l border-[#DECDB4] space-y-1 pb-2">
+                      <div className="ml-4 pl-3 border-l border-[#00000029] space-y-1 pb-2">
                         {dropdownType === 'services'
                           ? SERVICES.map((service) => (
                               <Link
                                 key={service.slug}
                                 href={`/services/${service.slug}`}
                                 onClick={() => setOpenPath(null)}
-                                className="flex min-h-[40px] items-center rounded-md px-2.5 py-1.5 text-sm text-[#574D42] hover:bg-[#F2E6D0] hover:text-[#171411]"
+                                className="flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-[14px] text-[#313131] hover:bg-[#F5F5F7] hover:text-[#0066CC]"
                               >
                                 {service.title}
                               </Link>
@@ -347,7 +347,7 @@ export function SiteHeader() {
                                 key={product.slug}
                                 href={`/products/${product.slug}`}
                                 onClick={() => setOpenPath(null)}
-                                className="flex min-h-[40px] items-center rounded-md px-2.5 py-1.5 text-sm text-[#574D42] hover:bg-[#F2E6D0] hover:text-[#171411]"
+                                className="flex min-h-[40px] items-center rounded-full px-3 py-1.5 text-[14px] text-[#313131] hover:bg-[#F5F5F7] hover:text-[#0066CC]"
                               >
                                 {product.name}
                               </Link>
@@ -359,14 +359,14 @@ export function SiteHeader() {
               })}
             </nav>
 
-            <div className="mt-4 pt-4 border-t border-[#E6D9C5]">
+            <div className="mt-4 pt-4 border-t border-[#00000029]">
               <Link
                 href="/contact"
                 onClick={() => setOpenPath(null)}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#12100E] px-5 py-3 text-sm font-medium text-[#FAF3E6] transition-colors hover:bg-[#29231D]"
+                className="flex h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] px-[21px] text-[17px] tracking-[-0.022em] text-[#FFFFFF] transition-colors duration-200 hover:bg-[#0076DF]"
               >
                 <span>Can We Connect? Know More</span>
-                <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </motion.div>

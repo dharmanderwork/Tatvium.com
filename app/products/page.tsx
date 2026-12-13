@@ -15,22 +15,19 @@ export default function ProductsPage() {
   return (
     <>
       {/* Page Hero */}
-      <section className="bg-[#FAF3E6] pt-14 pb-14 sm:pt-20 sm:pb-16 border-b border-[#E5D7C1]">
+      <section className="bg-[#F5F5F7] pt-14 pb-14 sm:pt-20 sm:pb-16 border-b border-[#00000029]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <div className="max-w-3xl">
-            <div className="flex items-center gap-3">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#A86A3A]">
-                Tatvium Software Suite
-              </p>
-              <span aria-hidden="true" className="h-px w-10 bg-[#D6BC9C]" />
-            </div>
+            <p className="text-[14px] font-semibold tracking-[-0.016em] text-[#00224D]">
+              Tatvium Software Suite
+            </p>
 
-            <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.4vw,3.75rem)] font-semibold leading-[1.08] text-[#15120F] text-balance">
+            <h1 className="mt-3 font-display text-[32px] sm:text-[48px] lg:text-[56px] font-semibold leading-[1.13] lg:leading-[1.07] tracking-[0.002em] lg:tracking-[-0.005em] text-[#1D1D1F] text-balance">
               Purpose-built products ready for your{' '}
-              <span className="text-[#A86A3A]">business.</span>
+              <span className="text-[#0071E3]">business.</span>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#52483E]">
+            <p className="mt-5 font-display text-[18px] sm:text-[21px] font-normal leading-[1.28] tracking-[0.011em] text-[#313131]">
               Launch faster with proven Tatvium platforms—customized to your brand identity,
               hosted for high speed, and paired with direct WhatsApp conversations whenever
               you want to know more.
@@ -40,42 +37,48 @@ export default function ProductsPage() {
       </section>
 
       {/* Filterable Product Showcase */}
-      <section className="bg-[#FAF3E6] py-14 sm:py-20">
+      <section className="bg-[#F5F5F7] py-14 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
           <ProductsShowcaseClient />
         </div>
       </section>
 
       {/* Deployment Assurance Strip */}
-      <section className="bg-[#F2E6D0] py-14 sm:py-16 border-t border-[#E3D3BA]">
+      <section className="bg-[#FFFFFF] py-14 sm:py-16 border-t border-[#00000029]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <p className="font-serif text-xl font-semibold text-[#A86A3A] tabular-nums">01</p>
-              <h2 className="mt-1.5 text-lg font-semibold text-[#171411]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="rounded-3xl border border-[#00000029] bg-[#F5F5F7] p-6 sm:p-7">
+              <p className="font-display text-[18px] font-semibold text-[#0066CC] tabular-nums">
+                01
+              </p>
+              <h2 className="mt-2 font-display text-[22px] font-semibold text-[#1D1D1F]">
                 Tailored to Your Brand
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#574D42]">
+              <p className="mt-2 text-[14px] leading-[1.5] text-[#313131]">
                 Every product deployment is configured with your domain, visual identity,
                 pricing rules, and operational preferences.
               </p>
             </div>
-            <div>
-              <p className="font-serif text-xl font-semibold text-[#A86A3A] tabular-nums">02</p>
-              <h2 className="mt-1.5 text-lg font-semibold text-[#171411]">
+            <div className="rounded-3xl border border-[#00000029] bg-[#F5F5F7] p-6 sm:p-7">
+              <p className="font-display text-[18px] font-semibold text-[#0066CC] tabular-nums">
+                02
+              </p>
+              <h2 className="mt-2 font-display text-[22px] font-semibold text-[#1D1D1F]">
                 Staff Onboarding Included
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#574D42]">
+              <p className="mt-2 text-[14px] leading-[1.5] text-[#313131]">
                 We walk your restaurant hosts, store managers, or gym trainers through live
                 workflows so adoption is effortless from day one.
               </p>
             </div>
-            <div>
-              <p className="font-serif text-xl font-semibold text-[#A86A3A] tabular-nums">03</p>
-              <h2 className="mt-1.5 text-lg font-semibold text-[#171411]">
+            <div className="rounded-3xl border border-[#00000029] bg-[#F5F5F7] p-6 sm:p-7">
+              <p className="font-display text-[18px] font-semibold text-[#0066CC] tabular-nums">
+                03
+              </p>
+              <h2 className="mt-2 font-display text-[22px] font-semibold text-[#1D1D1F]">
                 Direct Connection Whenever You Need
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#574D42]">
+              <p className="mt-2 text-[14px] leading-[1.5] text-[#313131]">
                 Connect with Tatvium&apos;s engineers directly on WhatsApp whenever you want
                 to explore extensions or know more about upcoming releases.
               </p>
@@ -90,7 +93,7 @@ export default function ProductsPage() {
         heading="Common questions about Tatvium’s software products."
         subcopy="Answers on branding, white-label customization, staff onboarding, and live product walkthroughs."
         faqs={PRODUCTS_OVERVIEW_FAQS}
-        variant="ivory"
+        variant="snow"
       />
 
       <ClosingCtaBanner

@@ -7,9 +7,9 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ variant = 'light', size = 'md' }: BrandLogoProps) {
-  const iconDim = size === 'sm' ? 32 : size === 'lg' ? 44 : 38;
+  const iconDim = size === 'sm' ? 30 : size === 'lg' ? 42 : 34;
   const textSize =
-    size === 'sm' ? 'text-base' : size === 'lg' ? 'text-2xl' : 'text-lg';
+    size === 'sm' ? 'text-[15px]' : size === 'lg' ? 'text-[22px]' : 'text-[17px]';
 
   return (
     <span className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 select-none">
@@ -27,13 +27,13 @@ export function BrandLogo({ variant = 'light', size = 'md' }: BrandLogoProps) {
           className={
             variant === 'dark'
               ? 'h-full w-full object-contain invert hue-rotate-180 contrast-125 brightness-110 mix-blend-lighten'
-              : 'h-full w-full object-contain mix-blend-multiply brightness-[1.07] contrast-[1.14]'
+              : 'h-full w-full object-contain mix-blend-multiply brightness-[1.06] contrast-[1.14]'
           }
         />
       </span>
       <span
-        className={`font-serif font-semibold tracking-[0.22em] uppercase leading-none ${textSize} ${
-          variant === 'dark' ? 'text-[#F7F1E6]' : 'text-[#161310]'
+        className={`font-display font-semibold tracking-[0.14em] uppercase leading-none ${textSize} ${
+          variant === 'dark' ? 'text-[#FFFFFF]' : 'text-[#00224D]'
         }`}
       >
         TATVIUM

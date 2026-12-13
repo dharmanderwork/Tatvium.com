@@ -24,12 +24,12 @@ export function ProductsShowcaseClient() {
 
   return (
     <div>
-      {/* Interactive Category Filter Control */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-[#E3D3BA]">
+      {/* Pill-Shaped Category Filter Control */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-8 border-b border-[#00000029]">
         <div
           role="tablist"
           aria-label="Filter Tatvium products by category"
-          className="inline-flex flex-wrap items-center gap-1.5 rounded-xl bg-[#EFE2CC] p-1.5"
+          className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-[#00000029] bg-[#FFFFFF] p-1.5"
         >
           {CATEGORY_TABS.map((tab) => {
             const active = selectedCategory === tab.value;
@@ -40,10 +40,10 @@ export function ProductsShowcaseClient() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedCategory(tab.value)}
-                className={`min-h-[40px] rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap shrink-0 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A86A3A] ${
+                className={`h-[40px] rounded-full px-4 text-[14px] font-semibold tracking-[-0.016em] whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
                   active
-                    ? 'bg-[#12100E] text-[#FAF3E6] shadow-sm'
-                    : 'text-[#52483E] hover:text-[#171411]'
+                    ? 'bg-[#0071E3] text-[#FFFFFF]'
+                    : 'text-[#313131] hover:bg-[#F5F5F7] hover:text-[#1D1D1F]'
                 }`}
               >
                 {tab.label}
@@ -52,13 +52,13 @@ export function ProductsShowcaseClient() {
           })}
         </div>
 
-        <p className="text-sm text-[#6B5F52] tabular-nums">
+        <p className="text-[14px] text-[#444445] tabular-nums">
           Showing {visibleProducts.length} of {PRODUCTS.length} flagship platforms
         </p>
       </div>
 
       {/* Product Detail Sections */}
-      <div className="mt-10 space-y-16">
+      <div className="mt-10 space-y-12">
         {visibleProducts.map((product, idx) => {
           const isReversed = idx % 2 === 1;
           const productImage = MEDIA_ASSETS.products[product.imageKey];
@@ -68,7 +68,7 @@ export function ProductsShowcaseClient() {
             <article
               key={product.id}
               id={product.slug}
-              className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch rounded-2xl border border-[#E2D2B9] bg-[#FFFDF8] p-6 sm:p-8 lg:p-10 transition-colors hover:border-[#C98A55]/70"
+              className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch rounded-3xl border border-[#00000029] bg-[#FFFFFF] p-6 sm:p-8 lg:p-10 transition-colors duration-200 hover:border-[#0071E3]"
             >
               {/* Visual Column */}
               <div
@@ -78,7 +78,7 @@ export function ProductsShowcaseClient() {
               >
                 <Link
                   href={`/products/${product.slug}`}
-                  className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] w-full overflow-hidden rounded-xl bg-[#1A1714] block"
+                  className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#000000] block"
                 >
                   <Image
                     src={productImage}
@@ -86,7 +86,7 @@ export function ProductsShowcaseClient() {
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
                     referrerPolicy="no-referrer"
-                    className="object-cover transition-transform duration-500 hover:scale-[1.03]"
+                    className="object-cover transition-transform duration-300 hover:scale-[1.03]"
                   />
                 </Link>
               </div>
@@ -98,26 +98,26 @@ export function ProductsShowcaseClient() {
                 }`}
               >
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#9A5E31]">
+                  <div className="flex flex-wrap items-center gap-2 text-[12px] font-semibold text-[#00224D]">
                     <span>{product.categoryLabel}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#6B5F52]">{product.deploymentTime}</span>
+                    <span className="text-[#444445] font-normal">{product.deploymentTime}</span>
                   </div>
 
-                  <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#171411] text-balance">
+                  <h2 className="mt-2 font-display text-[32px] sm:text-[40px] font-semibold leading-[1.1] text-[#1D1D1F] text-balance">
                     <Link
                       href={`/products/${product.slug}`}
-                      className="transition-colors hover:text-[#A86A3A]"
+                      className="transition-colors duration-200 hover:text-[#0066CC]"
                     >
                       {product.name}
                     </Link>
                   </h2>
 
-                  <p className="mt-2 text-base font-medium text-[#4A4137]">
+                  <p className="mt-2 font-display text-[21px] font-normal leading-[1.24] tracking-[0.011em] text-[#313131]">
                     {product.tagline}
                   </p>
 
-                  <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#574D42]">
+                  <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.5] text-[#313131]">
                     {product.description}
                   </p>
 
@@ -126,10 +126,10 @@ export function ProductsShowcaseClient() {
                     {product.highlights.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-sm text-[#2A241E]"
+                        className="flex items-start gap-2.5 text-[14px] text-[#1D1D1F]"
                       >
                         <Check
-                          className="h-4 w-4 text-[#A86A3A] shrink-0 mt-0.5"
+                          className="h-4 w-4 text-[#0071E3] shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -138,11 +138,13 @@ export function ProductsShowcaseClient() {
                   </ul>
 
                   {/* Core Modules Strip */}
-                  <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[#EFE3D0]">
+                  <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-[#00000029]">
                     {product.modules.map((mod) => (
                       <div key={mod.title}>
-                        <h3 className="text-sm font-semibold text-[#171411]">{mod.title}</h3>
-                        <p className="mt-1 text-xs leading-relaxed text-[#64594D]">
+                        <h3 className="text-[14px] font-semibold tracking-[-0.016em] text-[#1D1D1F]">
+                          {mod.title}
+                        </h3>
+                        <p className="mt-1 text-[12px] leading-[1.4] text-[#444445]">
                           {mod.detail}
                         </p>
                       </div>
@@ -150,29 +152,29 @@ export function ProductsShowcaseClient() {
                   </div>
                 </div>
 
-                {/* Product Footer Actions */}
-                <div className="mt-8 pt-6 border-t border-[#EFE3D0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                  <p className="text-xs text-[#6B5F52]">
-                    Ideal for: <span className="font-medium text-[#2A241E]">{product.idealFor}</span>
+                {/* Product Footer Pill Actions */}
+                <div className="mt-8 pt-6 border-t border-[#00000029] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                  <p className="text-[12px] text-[#444445]">
+                    Ideal for: <span className="font-semibold text-[#1D1D1F]">{product.idealFor}</span>
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
                       href={`/products/${product.slug}`}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#12100E] px-5 py-2.5 text-sm font-medium text-[#FAF3E6] whitespace-nowrap transition-colors hover:bg-[#29231D]"
+                      className="inline-flex h-[44px] items-center justify-center gap-2 rounded-full bg-[#0071E3] px-[21px] text-[17px] leading-[1.47] tracking-[-0.022em] font-normal text-[#FFFFFF] whitespace-nowrap transition-colors duration-200 hover:bg-[#0076DF]"
                     >
-                      <span>Explore Full Page</span>
-                      <ArrowRight className="h-4 w-4 text-[#C98A55]" aria-hidden="true" />
+                      <span>{product.name} Details</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
 
                     <a
                       href={whatsappConnectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#D4C0A4] px-4 py-2.5 text-sm font-medium text-[#171411] whitespace-nowrap transition-colors hover:bg-[#F3E7D3]"
+                      className="inline-flex h-[44px] items-center justify-center gap-2 rounded-full border border-[#0066CC] bg-transparent px-[21px] text-[17px] leading-[1.47] tracking-[-0.022em] font-normal text-[#0066CC] whitespace-nowrap transition-colors duration-200 hover:bg-[#0076DF] hover:border-[#0076DF] hover:text-[#FFFFFF]"
                     >
-                      <MessageCircle className="h-4 w-4 text-[#A86A3A]" aria-hidden="true" />
-                      <span>Connect to Know More</span>
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>Book a Live Demo</span>
                     </a>
                   </div>
                 </div>

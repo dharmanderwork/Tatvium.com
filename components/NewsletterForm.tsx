@@ -8,7 +8,7 @@ interface NewsletterFormProps {
   variant?: 'dark' | 'light';
 }
 
-export function NewsletterForm({ variant = 'dark' }: NewsletterFormProps) {
+export function NewsletterForm({ variant = 'light' }: NewsletterFormProps) {
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
@@ -74,10 +74,10 @@ export function NewsletterForm({ variant = 'dark' }: NewsletterFormProps) {
             placeholder="Enter your work email"
             aria-invalid={status === 'error'}
             aria-describedby={`newsletter-feedback-${variant}`}
-            className={`min-h-[46px] w-full rounded-lg border px-4 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] ${
+            className={`h-[44px] w-full rounded-full border px-5 text-[15px] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
               isDark
-                ? 'border-[#332B23] bg-[#1A1612] text-[#FAF3E6] placeholder:text-[#8E8173]'
-                : 'border-[#D9C7AE] bg-[#FFFDF8] text-[#171411] placeholder:text-[#8A7D6F]'
+                ? 'border-white/25 bg-[#1D1D1F] text-[#FFFFFF] placeholder:text-[#A1A1A6]'
+                : 'border-[#00000029] bg-[#FFFFFF] text-[#1D1D1F] placeholder:text-[#444445]'
             }`}
           />
         </div>
@@ -85,26 +85,13 @@ export function NewsletterForm({ variant = 'dark' }: NewsletterFormProps) {
         <button
           type="submit"
           disabled={status === 'submitting'}
-          className={`group relative inline-flex min-h-[48px] items-center justify-center gap-2 overflow-hidden rounded-lg px-6 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-all duration-200 active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C98A55] ${
-            isDark
-              ? 'bg-[#C98A55] text-[#12100E] hover:bg-[#D89B67]'
-              : 'bg-[#12100E] text-[#FAF3E6] hover:bg-[#29231D]'
-          }`}
+          className="group relative inline-flex h-[44px] items-center justify-center gap-2 overflow-hidden rounded-full bg-[#0071E3] px-[21px] text-[17px] leading-[1.47] tracking-[-0.022em] font-normal text-[#FFFFFF] whitespace-nowrap shrink-0 transition-colors duration-200 hover:bg-[#0076DF] active:scale-[0.98] disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
         >
-          <span
+          <span>{status === 'submitting' ? 'Subscribing...' : 'Subscribe'}</span>
+          <ArrowRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full"
           />
-          <span className="relative z-10">
-            {status === 'submitting' ? 'Subscribing...' : 'Subscribe'}
-          </span>
-          <span
-            aria-hidden="true"
-            className="relative z-10 inline-flex h-4 w-4 overflow-hidden items-center justify-center"
-          >
-            <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-5" />
-            <ArrowRight className="absolute h-4 w-4 -translate-x-5 transition-transform duration-200 ease-out group-hover:translate-x-0" />
-          </span>
         </button>
       </form>
 
@@ -115,15 +102,15 @@ export function NewsletterForm({ variant = 'dark' }: NewsletterFormProps) {
         className="mt-3 min-h-[20px]"
       >
         {status === 'error' && (
-          <p className="inline-flex items-center gap-2 text-xs font-medium text-[#D97757]">
+          <p className="inline-flex items-center gap-2 text-[12px] font-medium text-[#D93025]">
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{feedback}</span>
           </p>
         )}
         {status === 'success' && (
           <p
-            className={`inline-flex items-center gap-2 text-xs font-medium ${
-              isDark ? 'text-[#E3B88C]' : 'text-[#2E6B47]'
+            className={`inline-flex items-center gap-2 text-[12px] font-medium ${
+              isDark ? 'text-[#66B2FF]' : 'text-[#0066CC]'
             }`}
           >
             <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />

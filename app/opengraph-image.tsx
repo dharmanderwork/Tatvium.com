@@ -19,21 +19,21 @@ export function renderTatviumSocialCard() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          background:
-            'radial-gradient(circle at 80% 20%, rgba(201,138,85,0.28) 0%, rgba(18,16,14,1) 58%, rgba(10,8,6,1) 100%)',
-          color: '#FAF3E6',
-          padding: '64px 72px',
-          fontFamily: 'Georgia, serif',
+          background: '#F5F5F7',
+          color: '#1D1D1F',
+          padding: '56px 64px',
+          fontFamily: 'Helvetica Neue, Helvetica, Arial, sans-serif',
           position: 'relative',
         }}
       >
-        {/* Subtle copper architectural frame */}
+        {/* Flat tonal White surface frame */}
         <div
           style={{
             position: 'absolute',
             inset: '24px',
-            border: '1px solid rgba(201, 138, 85, 0.34)',
-            borderRadius: '18px',
+            background: '#FFFFFF',
+            border: '1px solid rgba(0, 0, 0, 0.16)',
+            borderRadius: '24px',
             display: 'flex',
           }}
         />
@@ -50,16 +50,16 @@ export function renderTatviumSocialCard() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div
               style={{
-                width: '46px',
-                height: '46px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #D89B67 0%, #8A5226 100%)',
+                width: '48px',
+                height: '48px',
+                borderRadius: '9999px',
+                background: '#00224D',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#12100E',
-                fontSize: '26px',
-                fontWeight: 700,
+                color: '#FFFFFF',
+                fontSize: '24px',
+                fontWeight: 600,
               }}
             >
               T
@@ -68,9 +68,9 @@ export function renderTatviumSocialCard() {
               <span
                 style={{
                   fontSize: '24px',
-                  fontWeight: 700,
-                  letterSpacing: '0.24em',
-                  color: '#FAF3E6',
+                  fontWeight: 600,
+                  letterSpacing: '0.14em',
+                  color: '#00224D',
                 }}
               >
                 TATVIUM
@@ -78,9 +78,8 @@ export function renderTatviumSocialCard() {
               <span
                 style={{
                   fontSize: '13px',
-                  letterSpacing: '0.16em',
-                  color: '#D89B67',
-                  fontFamily: 'sans-serif',
+                  letterSpacing: '0.12em',
+                  color: '#444445',
                   marginTop: '3px',
                 }}
               >
@@ -93,12 +92,11 @@ export function renderTatviumSocialCard() {
             style={{
               display: 'flex',
               fontSize: '16px',
-              color: '#D8B088',
-              fontFamily: 'sans-serif',
-              letterSpacing: '0.06em',
-              border: '1px solid rgba(201,138,85,0.42)',
-              borderRadius: '8px',
-              padding: '8px 18px',
+              color: '#FFFFFF',
+              background: '#0071E3',
+              borderRadius: '9999px',
+              padding: '10px 22px',
+              fontWeight: 500,
             }}
           >
             tatvium.com
@@ -118,17 +116,17 @@ export function renderTatviumSocialCard() {
             style={{
               display: 'flex',
               flexDirection: 'column',
-              fontSize: '64px',
-              lineHeight: 1.08,
-              fontWeight: 700,
-              color: '#FAF3E6',
+              fontSize: '60px',
+              lineHeight: 1.07,
+              fontWeight: 600,
+              color: '#1D1D1F',
               letterSpacing: '-0.02em',
             }}
           >
             <span>Software engineered around</span>
             <div style={{ display: 'flex', gap: '16px' }}>
               <span>the core of your</span>
-              <span style={{ color: '#D89B67' }}>vision.</span>
+              <span style={{ color: '#0071E3' }}>vision.</span>
             </div>
           </div>
 
@@ -137,9 +135,8 @@ export function renderTatviumSocialCard() {
               display: 'flex',
               marginTop: '24px',
               fontSize: '22px',
-              lineHeight: 1.45,
-              color: '#C7BBA9',
-              fontFamily: 'sans-serif',
+              lineHeight: 1.4,
+              color: '#313131',
             }}
           >
             Custom Software · Mobile Apps · UI/UX Design · Restaurant OS · Custom E-Commerce ·
@@ -153,16 +150,15 @@ export function renderTatviumSocialCard() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderTop: '1px solid rgba(201,138,85,0.24)',
-            paddingTop: '22px',
-            fontFamily: 'sans-serif',
+            borderTop: '1px solid rgba(0, 0, 0, 0.16)',
+            paddingTop: '20px',
             fontSize: '17px',
-            color: '#AFA394',
+            color: '#444445',
             position: 'relative',
           }}
         >
           <span>Noida, Uttar Pradesh, India · Serving Clients Globally</span>
-          <span style={{ color: '#E2B484', fontWeight: 600 }}>+91 93553 24174</span>
+          <span style={{ color: '#0066CC', fontWeight: 600 }}>+91 93553 24174</span>
         </div>
       </div>
     ),
